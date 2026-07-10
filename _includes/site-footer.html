@@ -1,0 +1,9 @@
+<footer class="world-footer">
+  <div class="footer-horizon" aria-hidden="true"></div>
+  <div class="shell footer-content">
+    <div><strong>{{ site.data.site_ui.site.name }}</strong><p>{{ site.data.site_ui.site.signature }}</p></div>
+    <nav aria-label="页脚导航"><a href="{{ '/' | relative_url }}">首页</a><a href="{{ '/archive/' | relative_url }}">归档</a><a href="{{ '/about/' | relative_url }}">关于</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></nav>
+    <p>© {{ 'now' | date: '%Y' }} 夏鱼 · Built with Codex</p>
+  </div>
+  <button class="back-to-top" type="button" data-back-top aria-label="返回页面顶部"><span>↑</span><small>TOP</small></button>
+</footer>

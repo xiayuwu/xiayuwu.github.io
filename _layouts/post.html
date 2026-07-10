@@ -1,27 +1,37 @@
 ---
 layout: default
 ---
-<article class="post-page post-shell">
-  <header class="glass-panel post-header reveal">
-    <p class="overline"><a href="{{ '/' | relative_url }}">返回夏鱼屋</a></p>
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="post-lead">{{ page.description }}</p>
-    {% endif %}
-    <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y 年 %m 月 %d 日' }}</time>
-      {% if page.categories and page.categories.size > 0 %}
-        <span>{{ page.categories | first }}</span>
-      {% endif %}
+<main class="post-world" data-post-page>
+  <header class="post-hero{% unless page.image %} post-hero-simple{% endunless %}">
+    {% if page.image %}<div class="post-cover"><img src="{{ page.image | relative_url }}" alt="《{{ page.title }}》封面" fetchpriority="high"></div>{% endif %}
+    <div class="post-hero-shade"></div>
+    <div class="post-hero-copy shell-narrow reveal-cluster">
+      <a class="post-back" href="{{ '/archive/' | relative_url }}">← 返回文章宇宙</a>
+      <p class="section-kicker"><i></i>{{ page.categories | first | default: 'XIAYU NOTE' }}</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+      <div class="post-byline"><span>夏鱼</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y 年 %m 月 %d 日' }}</time><span>{{ content | strip_html | size | divided_by: 400 | plus: 1 }} 分钟阅读</span></div>
     </div>
   </header>
 
-  <section class="glass-panel post-content-wrap reveal">
-    <div class="post-content">{{ content }}</div>
-  </section>
+  <div class="post-layout shell">
+    <aside class="post-toc" data-post-toc aria-label="文章目录"><strong>目录</strong><nav></nav></aside>
+    <article class="post-paper reveal" data-reveal>
+      <div class="post-content" data-post-content>
+        {% assign plain_content = content | strip_html | strip_newlines | strip %}
+        {% if plain_content == '' %}<div class="post-empty"><span>✦</span><h2>这是一则尚未展开的星海短笺。</h2><p>页面已经为它保留，等待以后慢慢补上内容。</p></div>{% else %}{{ content }}{% endif %}
+      </div>
+      <footer class="post-signoff"><span>END OF SIGNAL</span><p>谢谢你读到这里。</p></footer>
+    </article>
+  </div>
 
-  <footer class="glass-panel post-end reveal">
-    <span>END</span>
-    <p>谢谢你读到这里。</p>
-  </footer>
-</article>
+  <nav class="post-neighbors shell" aria-label="上一篇和下一篇">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>上一篇</small><strong>{{ page.previous.title }}</strong></a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}" class="next"><small>下一篇</small><strong>{{ page.next.title }}</strong></a>{% endif %}
+  </nav>
+
+  <section class="related-posts shell">
+    {% include section-title.html eyebrow="RELATED SIGNALS" title="继续漫游" description="也许下一段文字，正好与你此刻的心情相遇。" %}
+    <div>{% for post in site.related_posts limit:3 %}<a href="{{ post.url | relative_url }}"><time>{{ post.date | date: '%Y.%m.%d' }}</time><strong>{{ post.title }}</strong><span>阅读 ↗</span></a>{% endfor %}</div>
+  </section>
+</main>

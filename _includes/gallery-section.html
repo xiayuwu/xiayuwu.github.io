@@ -1,0 +1,18 @@
+<section class="world-section gallery-world shell" id="gallery">
+  {% include section-title.html eyebrow="MEMORY FRAGMENTS" title="星光相册" description="照片是另一种不需要解释的日记。" %}
+  <div class="gallery-masonry" data-gallery>
+    {% for image in site.data.site_ui.gallery %}
+      <button class="gallery-tile reveal" type="button" data-reveal data-lightbox-src="{{ image.src | relative_url }}" data-lightbox-title="{{ image.title }}" aria-label="放大查看：{{ image.title }}">
+        <img src="{{ image.src | relative_url }}" alt="{{ image.title }}" loading="lazy" decoding="async">
+        <span><strong>{{ image.title }}</strong><small>FRAME 0{{ forloop.index }}</small></span>
+      </button>
+    {% endfor %}
+  </div>
+</section>
+
+<dialog class="lightbox" data-lightbox aria-label="图片预览">
+  <button type="button" data-lightbox-close aria-label="关闭图片预览">×</button>
+  <button type="button" class="lightbox-prev" data-lightbox-prev aria-label="上一张">←</button>
+  <figure><img data-lightbox-image alt=""><figcaption data-lightbox-caption></figcaption></figure>
+  <button type="button" class="lightbox-next" data-lightbox-next aria-label="下一张">→</button>
+</dialog>

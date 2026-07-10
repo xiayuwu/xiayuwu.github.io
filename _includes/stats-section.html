@@ -1,0 +1,11 @@
+{% assign total_words = 0 %}
+{% for post in site.posts %}{% assign post_chars = post.content | strip_html | strip_newlines | size %}{% assign total_words = total_words | plus: post_chars %}{% endfor %}
+<section class="world-section stats-world shell" id="stats">
+  {% include section-title.html eyebrow="CONSTELLATION DATA" title="小屋观测站" description="只展示能够真实计算的数据。" %}
+  <div class="stats-grid" data-stats>
+    <article class="stat-orb reveal" data-reveal><span>文章</span><strong data-count="{{ site.posts.size }}">0</strong><small>POSTS</small></article>
+    <article class="stat-orb reveal" data-reveal><span>累计字数</span><strong data-count="{{ total_words }}">0</strong><small>CHARACTERS</small></article>
+    <article class="stat-orb reveal" data-reveal><span>运行天数</span><strong data-days-since="{{ site.data.site_ui.site.founded }}">0</strong><small>DAYS ONLINE</small></article>
+    <article class="stat-orb reveal" data-reveal><span>最近更新</span><strong class="stat-date">{{ site.posts.first.date | date: '%m.%d' }}</strong><small>{{ site.posts.first.date | date: '%Y' }}</small></article>
+  </div>
+</section>

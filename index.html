@@ -1,128 +1,15 @@
 ---
 layout: default
 title: 夏鱼屋
+page_kind: home
 ---
-{% assign hidden_titles = "世界，您好！|思考|敬卡文迪什" | split: "|" %}
-{% assign gallery_images = "/assets/images/imported/170-edf244a446f0ed5d880fed218e956900.png|/assets/images/imported/184-img_0849.png|/assets/images/imported/198-img_1239.jpg|/assets/images/imported/160-vrchat_2026-03-19_23-21-23.500_4320x7680.jpg|/assets/images/imported/179-vrchat_2026-05-10_13-59-43.784_4320x7680.png" | split: "|" %}
-
-<div class="anime-home">
-  <section class="vibe-stage" id="home" data-vibe-stage>
-    <div class="vibe-motion-bg" aria-hidden="true">
-      <div class="vibe-scene scene-day"></div>
-      <div class="vibe-scene scene-night"></div>
-      <video class="vibe-video vibe-day-video" muted loop playsinline preload="metadata" poster="{{ '/assets/images/imported/184-img_0849.png' | relative_url }}">
-        <source src="{{ '/assets/video/dream-clouds-720.mp4' | relative_url }}" type="video/mp4">
-      </video>
-      <video class="vibe-video vibe-night-video" muted loop playsinline preload="metadata" poster="{{ '/assets/images/imported/179-vrchat_2026-05-10_13-59-43.784_4320x7680.png' | relative_url }}">
-        <source src="{{ '/assets/video/shooting-stars-720.mp4' | relative_url }}" type="video/mp4">
-      </video>
-      <div class="vibe-depth depth-a"></div>
-      <div class="vibe-depth depth-b"></div>
-    </div>
-    <div class="vibe-shade" aria-hidden="true"></div>
-
-    <div class="vibe-brand reveal">
-      <span>XIAYU HOUSE</span>
-      <strong>夏鱼屋</strong>
-      <small>一间漂浮在音乐与云海之间的数字小屋</small>
-    </div>
-
-    <div class="lyric-stage" data-lyric-stage aria-live="polite">
-      <p class="lyric-before" data-lyric-before>夜色落在云的背面</p>
-      <h1 data-lyric-current>让星光替我说晚安</h1>
-      <p class="lyric-after" data-lyric-after>我们在温柔里慢慢靠岸</p>
-    </div>
-
-    <div class="vibe-side-note reveal">
-      <span>NOW PLAYING</span>
-      <strong>Kodama Night Town</strong>
-      <small>JAPANESE AMBIENT / XIAYU HOUSE</small>
-    </div>
-
-    <a class="vibe-enter" href="#latest-writing"><span>进入博客</span><i>↓</i></a>
-  </section>
-
-  <section class="profile-ribbon shell reveal">
-    <div class="profile-avatar"><img src="{{ '/assets/images/custom/xiayu-hero.png' | relative_url }}" alt="夏鱼头像"></div>
-    <div class="profile-intro"><span>HELLO, I'M</span><h2>夏鱼</h2><p>喜欢夜晚、二次元、照片与慢慢写下来的心情。</p></div>
-    <div class="profile-count"><strong>{{ site.posts.size }}</strong><span>篇文章</span></div>
-    <div class="profile-count"><strong>{{ gallery_images | size }}</strong><span>张摘选</span></div>
-    <div class="profile-count"><strong>∞</strong><span>未完待续</span></div>
-  </section>
-
-  <section class="anime-section writing-scene shell" id="latest-writing">
-    <header class="anime-section-title reveal">
-      <div><p>CHAPTER / 01</p><h2>最近写下的故事</h2></div>
-      <span>把一小片今天，寄给未来的自己。</span>
-    </header>
-
-    <div class="letter-grid">
-      {% assign shown_posts = 0 %}
-      {% for post in site.posts %}
-        {% unless hidden_titles contains post.title %}
-          <article class="letter-card reveal">
-            <a class="post-link" href="{{ post.url | relative_url }}" aria-label="阅读 {{ post.title }}"></a>
-            <div class="letter-number">0{{ shown_posts | plus: 1 }}</div>
-            <div class="letter-meta"><time>{{ post.date | date: '%Y.%m.%d' }}</time><span>{% if post.title contains '回忆录' %}PRIVATE MEMORY{% else %}XIAYU NOTE{% endif %}</span></div>
-            <h3>{{ post.title }}</h3>
-            <p>{{ post.description | default: post.excerpt | strip_html | strip_newlines | default: "写给当时的自己，也写给偶然路过这里的人。" | truncate: 88 }}</p>
-            <div class="letter-footer"><span>READ STORY</span><b>↗</b></div>
-          </article>
-          {% assign shown_posts = shown_posts | plus: 1 %}
-          {% if shown_posts >= 6 %}{% break %}{% endif %}
-        {% endunless %}
-      {% endfor %}
-    </div>
-  </section>
-
-  <section class="memory-scene" id="talks">
-    <div class="memory-inner shell">
-      <div class="memory-art reveal">
-        <img src="{{ gallery_images[0] | relative_url }}" alt="夏鱼屋的回忆画面">
-        <span class="memory-stamp">SECRET<br>MEMORY</span>
-      </div>
-      <div class="memory-copy reveal">
-        <p>CHAPTER / 02</p>
-        <h2>有些回忆，<br>适合藏在星光背面。</h2>
-        <div class="pink-line"></div>
-        <p class="memory-description">回忆录会一直保留。它不是空栏目，而是小屋里一扇暂时合上的门，留给以后想认真保存的私密片段。</p>
-        <a class="text-link" href="{% for post in site.posts %}{% if post.title contains '回忆录' %}{{ post.url | relative_url }}{% break %}{% endif %}{% endfor %}">进入回忆录 <span>→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="anime-section photo-scene shell" id="photos">
-    <header class="anime-section-title reveal">
-      <div><p>CHAPTER / 03</p><h2>星光照片簿</h2></div>
-      <span>每张照片，都是另一个世界留下的入口。</span>
-    </header>
-    <div class="polaroid-wall">
-      {% for image in gallery_images %}
-        <figure class="polaroid reveal">
-          <img src="{{ image | relative_url }}" alt="夏鱼的照片 {{ forloop.index }}">
-          <figcaption><span>XIAYU / 0{{ forloop.index }}</span><i>✦</i></figcaption>
-        </figure>
-      {% endfor %}
-    </div>
-  </section>
-
-  <section class="anime-section final-scene shell" id="links">
-    <div class="final-card reveal">
-      <p>TO BE CONTINUED...</p>
-      <h2>欢迎来到夏鱼屋</h2>
-      <span>这里会慢慢长出更多文章、音乐与故事。</span>
-      <div class="anime-actions">
-        <a class="anime-button primary" href="{{ '/about/' | relative_url }}">认识夏鱼</a>
-        <a class="anime-button soft" href="https://github.com/{{ site.author.github }}">GitHub</a>
-      </div>
-    </div>
-  </section>
-</div>
-
-<aside class="music-player anime-player" id="music" data-player data-duration="185" data-audio-src="{{ '/assets/audio/kodama-night-town.mp3' | relative_url }}">
-  <button class="player-pin" type="button" aria-label="收起或展开音乐播放器" data-player-collapse>−</button>
-  <div class="player-cover"><img src="{{ '/assets/images/custom/xiayu-hero.png' | relative_url }}" alt="音乐封面"></div>
-  <div class="player-body"><p class="overline">NOW PLAYING</p><h3>Kodama Night Town</h3><p>日式舒缓夜景轻音乐</p><div class="player-progress"><span class="player-progress-bar" data-progress></span></div><div class="player-meta"><span data-current>00:00</span><span data-duration-label>03:05</span></div><label class="player-volume"><span>VOL</span><input type="range" min="0" max="100" value="62" data-volume></label></div>
-  <button class="player-toggle" type="button" aria-label="播放或暂停" data-player-toggle><span data-toggle-icon>▶</span></button>
-  <span class="collapsed-player-label" aria-hidden="true">MUSIC</span>
-</aside>
+{% include hero.html %}
+<main class="home-world">
+  {% include featured-articles.html %}
+  {% include article-timeline.html %}
+  {% include category-universe.html %}
+  {% include about-section.html %}
+  {% include gallery-section.html %}
+  {% include stats-section.html %}
+  {% include guestbook-section.html %}
+</main>

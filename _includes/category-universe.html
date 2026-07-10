@@ -1,0 +1,15 @@
+<section class="world-section category-section" id="categories">
+  <div class="shell">
+    {% include section-title.html eyebrow="CATEGORY UNIVERSE" title="分类宇宙" description="沿着轨道，抵达不同的内容星球。" %}
+    <div class="planet-system">
+      <div class="orbit-line orbit-line-a" aria-hidden="true"></div>
+      <div class="orbit-line orbit-line-b" aria-hidden="true"></div>
+      {% for category in site.data.site_ui.categories %}
+        <a class="category-planet planet-{{ category.color }} reveal" href="{{ '/archive/' | relative_url }}#{{ category.slug }}" data-reveal>
+          <span class="planet-sphere"><i>{{ category.icon }}</i><b></b></span>
+          <span class="planet-copy"><strong>{{ category.name }}</strong><small>{{ category.description }}</small></span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

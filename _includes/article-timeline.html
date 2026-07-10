@@ -1,0 +1,17 @@
+<section class="world-section timeline-section shell" id="timeline">
+  {% include section-title.html eyebrow="LATEST ORBIT" title="最新轨迹" description="每一颗节点，都是某个时刻发出的微光。" %}
+  <div class="cosmic-timeline" data-timeline>
+    <span class="timeline-beam" data-timeline-beam aria-hidden="true"></span>
+    {% for post in site.posts limit:10 %}
+      <article class="timeline-entry reveal{% cycle ' timeline-left', ' timeline-right' %}" data-reveal>
+        <span class="timeline-node" aria-hidden="true"></span>
+        <a href="{{ post.url | relative_url }}">
+          <time>{{ post.date | date: '%Y.%m.%d' }}</time>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 78 }}</p>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+  <div class="section-more"><a class="glass-button" href="{{ '/archive/' | relative_url }}">查看全部 {{ site.posts.size }} 篇文章 <b>→</b></a></div>
+</section>

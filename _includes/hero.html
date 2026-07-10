@@ -1,0 +1,26 @@
+<section class="world-hero" id="home" data-hero>
+  <div class="hero-nebula hero-nebula-a" data-parallax="4" aria-hidden="true"></div>
+  <div class="hero-nebula hero-nebula-b" data-parallax="7" aria-hidden="true"></div>
+  <div class="hero-copy reveal-cluster">
+    <p class="section-kicker"><i></i>{{ site.data.site_ui.hero.eyebrow }}</p>
+    <h1>{{ site.data.site_ui.hero.title }}</h1>
+    <p class="hero-subtitle">{{ site.data.site_ui.hero.subtitle }}</p>
+    <div class="hero-actions">
+      <a class="glass-button primary magnetic" href="#featured"><span>{{ site.data.site_ui.hero.primary_label }}</span><b>↘</b></a>
+      <a class="glass-button magnetic" href="#categories"><span>{{ site.data.site_ui.hero.secondary_label }}</span><b>✦</b></a>
+    </div>
+    <p class="built-note">本站由夏鱼与 Codex 一起搭建 · 持续生长中</p>
+  </div>
+
+  <div class="hero-character reveal-cluster" data-parallax="12">
+    <div class="character-moon" aria-hidden="true"></div>
+    <div class="character-ring ring-outer" aria-hidden="true"></div>
+    <div class="character-ring ring-inner" aria-hidden="true"></div>
+    <div class="character-image">
+      <img src="{{ site.data.site_ui.hero.character_image | relative_url }}" alt="夏鱼在星空下的原创虚拟形象" fetchpriority="high">
+    </div>
+    <span class="character-status"><i></i>{{ site.data.site_ui.site.status }}</span>
+  </div>
+
+  <a class="scroll-cue" href="#featured" aria-label="向下滚动到文章区域"><span></span><small>SCROLL TO EXPLORE</small></a>
+</section>

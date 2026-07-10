@@ -1,0 +1,95 @@
+site:
+  name: 夏鱼屋
+  english_name: XIAYU HOUSE
+  signature: 漂浮在星海之中的个人空间
+  founded: 2024-03-26
+  status: 正在星海里缓慢生活
+  description: 技术、幻想、生活，以及散落在宇宙中的一点点心情。
+
+hero:
+  eyebrow: XIAYU'S PRIVATE UNIVERSE
+  title: 欢迎来到属于夏鱼的星空。
+  subtitle: 技术、幻想、生活，以及散落在宇宙中的一点点心情。
+  primary_label: 开始阅读
+  secondary_label: 探索星海
+  character_image: /assets/images/custom/xiayu-hero.png
+
+theme:
+  dark:
+    background: "#050816"
+    surface: "#101C46"
+    blue: "#58D9FF"
+    pink: "#FF91E8"
+    purple: "#9B6DFF"
+  light:
+    background: "#EAF5FF"
+    surface: "#F7F9FF"
+    blue: "#4B8BFF"
+    pink: "#E86BBE"
+    purple: "#8467D7"
+
+animation:
+  desktop_stars: 110
+  medium_stars: 70
+  mobile_stars: 38
+  max_meteors: 2
+  parallax: 18
+
+categories:
+  - name: 随笔日常
+    slug: notes
+    icon: "✦"
+    description: 日常、情绪与偶然闪过的念头
+    color: blue
+  - name: 回忆录
+    slug: memoir
+    icon: "☾"
+    description: 一扇暂时合上的门，收藏私密片段
+    color: pink
+  - name: 二次元
+    slug: anime
+    icon: "◇"
+    description: 动画、游戏与幻想世界的回声
+    color: purple
+  - name: 图像记忆
+    slug: gallery
+    icon: "◎"
+    description: 相片与虚拟世界留下的光
+    color: cyan
+
+skills:
+  - 文字记录
+  - 摄影
+  - VRChat
+  - 二次元
+  - 前端探索
+  - 深夜思考
+
+social:
+  - name: GitHub
+    url: https://github.com/xiayuwu
+    mark: GH
+  - name: RSS
+    url: /feed.xml
+    mark: RSS
+
+gallery:
+  - src: /assets/images/imported/170-edf244a446f0ed5d880fed218e956900.png
+    title: 星海来信
+  - src: /assets/images/imported/184-img_0849.png
+    title: 春日幻想
+  - src: /assets/images/imported/189-vrchat_2026-05-17_23-21-03.526_7680x4320.png
+    title: 银河之森
+  - src: /assets/images/imported/167-vrchat_2026-04-06_01-52-09.408_7680x4320.png
+    title: 虚拟远方
+  - src: /assets/images/imported/160-vrchat_2026-03-19_23-21-23.500_4320x7680.jpg
+    title: 夜航片段
+  - src: /assets/images/imported/198-img_1239.jpg
+    title: 城市微光
+
+music:
+  title: Kodama Night Town
+  artist: Alejandro Magaña
+  src: /assets/audio/kodama-night-town.mp3
+  cover: /assets/images/custom/xiayu-hero.png
+  duration: 185

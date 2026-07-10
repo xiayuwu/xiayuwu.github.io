@@ -1,0 +1,21 @@
+<section class="world-section about-world" id="about">
+  <div class="shell about-grid">
+    <div class="about-portrait reveal" data-reveal>
+      <div class="portrait-orbit" aria-hidden="true"></div>
+      <div class="portrait-frame"><img src="{{ site.data.site_ui.hero.character_image | relative_url }}" alt="夏鱼的虚拟形象" loading="lazy"></div>
+      <span class="online-badge"><i></i>ONLINE IN THE STARS</span>
+    </div>
+    <div class="about-copy reveal" data-reveal>
+      <p class="section-kicker"><i></i>ABOUT XIAYU</p>
+      <h2>在安静的宇宙里，<br>认真留下自己的声音。</h2>
+      <p>我是夏鱼。喜欢夜色、文字、照片、VRChat 和有余温的表达。这里不是追赶更新频率的信息站，更像一间会被生活与记忆慢慢填满的小屋。</p>
+      <div class="skill-cloud">
+        {% for skill in site.data.site_ui.skills %}<span>{{ skill }}</span>{% endfor %}
+      </div>
+      <div class="about-status"><span>当前状态</span><strong>{{ site.data.site_ui.site.status }}</strong></div>
+      <div class="social-row">
+        {% for item in site.data.site_ui.social %}<a href="{{ item.url | relative_url }}" aria-label="访问 {{ item.name }}"><b>{{ item.mark }}</b><span>{{ item.name }}</span></a>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

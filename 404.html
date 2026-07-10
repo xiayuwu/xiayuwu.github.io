@@ -1,7 +1,10 @@
 ---
 layout: default
-title: 页面走丢了
+title: 迷失在星海
 permalink: /404.html
+page_kind: not-found
 ---
-<section class="not-found shell-narrow"><p class="eyebrow">404</p><h1>这一页，淋雨走丢了。</h1><p>也许它搬了家，或从来没有存在过。</p><a class="hero-link" href="{{ '/' | relative_url }}">回到首页 →</a></section>
-
+<main class="lost-world">
+  <div class="lost-planet" aria-hidden="true"><i></i><b></b></div>
+  <div class="lost-copy reveal-cluster"><p class="section-kicker"><i></i>LOST IN THE UNIVERSE</p><h1>4<span>0</span>4</h1><h2>你似乎迷失在了星海里。</h2><p>这颗星球没有你要找的页面，但回家的航线仍然亮着。</p><div class="hero-actions"><a class="glass-button primary" href="{{ '/' | relative_url }}"><span>返回夏鱼屋</span><b>→</b></a>{% assign random_post = site.posts | first %}<a class="glass-button" href="{{ random_post.url | relative_url }}"><span>随便读一篇</span><b>✦</b></a></div></div>
+</main>

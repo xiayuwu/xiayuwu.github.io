@@ -1,0 +1,16 @@
+---
+layout: null
+permalink: /search.json
+---
+[
+{% for post in site.posts %}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "date": {{ post.date | date: '%Y.%m.%d' | jsonify }},
+    "category": {{ post.categories | first | default: '未分类' | jsonify }},
+    "description": {{ post.description | default: post.excerpt | strip_html | strip_newlines | jsonify }},
+    "content": {{ post.content | strip_html | strip_newlines | truncate: 1000 | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

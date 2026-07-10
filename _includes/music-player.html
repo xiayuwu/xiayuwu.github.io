@@ -1,0 +1,11 @@
+<aside class="cosmic-player is-collapsed" data-player data-src="{{ site.data.site_ui.music.src | relative_url }}" data-duration="{{ site.data.site_ui.music.duration }}" aria-label="背景音乐播放器">
+  <button class="player-orb" type="button" data-player-toggle aria-label="播放背景音乐">
+    <img src="{{ site.data.site_ui.music.cover | relative_url }}" alt="" loading="lazy"><span data-player-icon>▶</span>
+  </button>
+  <div class="player-details">
+    <div><small>NOW PLAYING</small><strong>{{ site.data.site_ui.music.title }}</strong><span>{{ site.data.site_ui.music.artist }}</span></div>
+    <div class="player-track" data-player-seek role="slider" tabindex="0" aria-label="音乐播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-player-progress></i></div>
+    <div class="player-controls"><time data-player-time>00:00</time><label><span>音量</span><input type="range" min="0" max="100" value="48" data-player-volume></label></div>
+  </div>
+  <button class="player-expand" type="button" data-player-expand aria-label="展开音乐播放器" aria-expanded="false">＋</button>
+</aside>

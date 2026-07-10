@@ -1,0 +1,36 @@
+<header class="cosmic-nav" data-navbar>
+  <div class="nav-inner shell">
+    <a class="site-logo" href="{{ '/' | relative_url }}" aria-label="返回夏鱼屋首页">
+      <span class="logo-orbit" aria-hidden="true"><i></i></span>
+      <span><strong>{{ site.data.site_ui.site.name }}</strong><small>{{ site.data.site_ui.site.english_name }}</small></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="{{ '/' | relative_url }}">首页</a>
+      <a href="{{ '/' | relative_url }}#featured">文章</a>
+      <a href="{{ '/' | relative_url }}#categories">分类</a>
+      <a href="{{ '/archive/' | relative_url }}">归档</a>
+      <a href="{{ '/' | relative_url }}#gallery">相册</a>
+      <a href="{{ '/about/' | relative_url }}">关于</a>
+      <a href="{{ '/' | relative_url }}#guestbook">留言</a>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="icon-button" type="button" data-search-open aria-label="打开搜索"><span aria-hidden="true">⌕</span></button>
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换晨曦与深空模式"><span class="theme-sun" aria-hidden="true">☼</span><span class="theme-moon" aria-hidden="true">☾</span></button>
+      <button class="icon-button" type="button" data-music-quick aria-label="播放或暂停背景音乐"><span aria-hidden="true">♫</span></button>
+      <button class="icon-button" type="button" data-motion-toggle aria-label="暂停背景动态" aria-pressed="false"><span aria-hidden="true">✧</span></button>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="打开移动端菜单" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+
+  <nav class="mobile-menu" data-mobile-menu aria-label="移动端导航" aria-hidden="true">
+    <a href="{{ '/' | relative_url }}">首页</a>
+    <a href="{{ '/' | relative_url }}#featured">文章</a>
+    <a href="{{ '/' | relative_url }}#categories">分类</a>
+    <a href="{{ '/archive/' | relative_url }}">归档</a>
+    <a href="{{ '/' | relative_url }}#gallery">相册</a>
+    <a href="{{ '/about/' | relative_url }}">关于</a>
+    <a href="{{ '/' | relative_url }}#guestbook">留言</a>
+  </nav>
+</header>
