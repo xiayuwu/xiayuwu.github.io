@@ -9,6 +9,9 @@ site:
 hero:
   eyebrow: XIAYU'S PRIVATE UNIVERSE
   title: 欢迎来到属于夏鱼的星空。
+  title_lines:
+    - 欢迎来到属于
+    - 夏鱼的星空。
   subtitle: 技术、幻想、生活，以及散落在宇宙中的一点点心情。
   primary_label: 开始阅读
   secondary_label: 探索星海

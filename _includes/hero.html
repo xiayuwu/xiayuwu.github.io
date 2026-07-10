@@ -3,7 +3,7 @@
   <div class="hero-nebula hero-nebula-b" data-parallax="7" aria-hidden="true"></div>
   <div class="hero-copy reveal-cluster">
     <p class="section-kicker"><i></i>{{ site.data.site_ui.hero.eyebrow }}</p>
-    <h1>{{ site.data.site_ui.hero.title }}</h1>
+    <h1>{% if site.data.site_ui.hero.title_lines %}{% for line in site.data.site_ui.hero.title_lines %}<span>{{ line }}</span>{% endfor %}{% else %}{{ site.data.site_ui.hero.title }}{% endif %}</h1>
     <p class="hero-subtitle">{{ site.data.site_ui.hero.subtitle }}</p>
     <div class="hero-actions">
       <a class="glass-button primary magnetic" href="#featured"><span>{{ site.data.site_ui.hero.primary_label }}</span><b>↘</b></a>
