@@ -34,6 +34,8 @@ animation:
   mobile_stars: 38
   max_meteors: 2
   parallax: 18
+  trail_length: 28
+  trail_lifetime: 620
 
 categories:
   - name: 随笔日常

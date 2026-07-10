@@ -7,14 +7,14 @@
     <script>try{document.documentElement.dataset.theme=localStorage.getItem('xiayu-theme')||'dark'}catch(e){}</script>
     {% seo %}
     <link rel="preload" href="{{ site.data.site_ui.hero.character_image | relative_url }}" as="image">
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=world-1">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=world-2">
     {% feed_meta %}
   </head>
   <body class="page-{{ page.page_kind | default: page.layout | default: 'default' }}">
     <a class="skip-link" href="#main-content">跳到主要内容</a>
     {% include loading-screen.html %}
     <div class="universe-backdrop" aria-hidden="true">
-      <canvas data-universe-canvas data-stars-desktop="{{ site.data.site_ui.animation.desktop_stars }}" data-stars-medium="{{ site.data.site_ui.animation.medium_stars }}" data-stars-mobile="{{ site.data.site_ui.animation.mobile_stars }}"></canvas>
+      <canvas data-universe-canvas data-stars-desktop="{{ site.data.site_ui.animation.desktop_stars }}" data-stars-medium="{{ site.data.site_ui.animation.medium_stars }}" data-stars-mobile="{{ site.data.site_ui.animation.mobile_stars }}" data-max-meteors="{{ site.data.site_ui.animation.max_meteors }}" data-trail-length="{{ site.data.site_ui.animation.trail_length }}" data-trail-lifetime="{{ site.data.site_ui.animation.trail_lifetime }}"></canvas>
       <div class="cursor-aura" data-cursor-aura></div>
       <div class="noise-layer"></div>
     </div>
@@ -24,6 +24,6 @@
     {% include site-footer.html %}
     {% include music-player.html %}
     {% include search-modal.html %}
-    <script src="{{ '/assets/js/main.js' | relative_url }}?v=world-1" defer></script>
+    <script src="{{ '/assets/js/main.js' | relative_url }}?v=world-2" defer></script>
   </body>
 </html>

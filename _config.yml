@@ -1,11 +1,11 @@
-title: xiayu-house
-description: glassmorphism personal blog with writing photos notes and memoir.
+title: 夏鱼屋 · Xiayu House
+description: 漂浮在星海之中的二次元个人空间，记录技术、幻想、生活与散落在宇宙中的心情。
 url: https://xiayuwu.github.io
 baseurl: ""
 lang: zh-CN
 timezone: Asia/Shanghai
 author:
-  name: Xiayu
+  name: 夏鱼
   github: xiayuwu
 permalink: /posts/:title/
 paginate: 10

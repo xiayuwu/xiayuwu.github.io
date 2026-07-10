@@ -47,7 +47,11 @@
       this.raf = 0;
       this.last = 0;
       this.frameSamples = [];
-      this.pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+      this.pointer = { x: 0, y: 0, tx: 0, ty: 0, cx: 0, cy: 0, inside: false };
+      this.trail = [];
+      this.bursts = [];
+      this.lastTrail = { x: 0, y: 0, time: 0 };
+      this.scrollY = window.scrollY;
       this.meteors = [];
       this.nextMeteor = performance.now() + 9000 + Math.random() * 9000;
       this.tier = this.chooseTier();
@@ -74,10 +78,10 @@
     config() {
       const data = this.canvas.dataset;
       const map = {
-        high: { count: Number(data.starsDesktop || 100), fps: 60, dpr: 1.5, nebula: true, meteors: true },
-        medium: { count: Number(data.starsMedium || 64), fps: 45, dpr: 1.25, nebula: true, meteors: true },
-        low: { count: this.home ? Number(data.starsMobile || 34) : 24, fps: 24, dpr: 1, nebula: this.home, meteors: this.home },
-        static: { count: 24, fps: 1, dpr: 1, nebula: true, meteors: false }
+        high: { count: Number(data.starsDesktop || 100), fps: 60, dpr: 1.5, nebula: true, meteors: true, maxMeteors: Number(data.maxMeteors || 2), trail: Number(data.trailLength || 28), interactive: true },
+        medium: { count: Number(data.starsMedium || 64), fps: 45, dpr: 1.25, nebula: true, meteors: true, maxMeteors: 1, trail: Math.min(20, Number(data.trailLength || 28)), interactive: true },
+        low: { count: this.home ? Number(data.starsMobile || 34) : 24, fps: 24, dpr: 1, nebula: this.home, meteors: this.home, maxMeteors: 1, trail: 0, interactive: false },
+        static: { count: 24, fps: 1, dpr: 1, nebula: true, meteors: false, maxMeteors: 0, trail: 0, interactive: false }
       };
       return map[this.tier];
     }
@@ -149,6 +153,10 @@
       const cfg = this.config();
       this.width = window.innerWidth;
       this.height = window.innerHeight;
+      if (!this.pointer.cx && !this.pointer.cy) {
+        this.pointer.cx = this.width / 2;
+        this.pointer.cy = this.height / 2;
+      }
       const pixelBudget = Math.sqrt(2500000 / Math.max(1, this.width * this.height));
       this.dpr = Math.min(window.devicePixelRatio || 1, cfg.dpr, pixelBudget);
       this.canvas.width = Math.round(this.width * this.dpr);
@@ -168,9 +176,29 @@
         window.addEventListener("pointermove", (event) => {
           this.pointer.tx = (event.clientX / this.width - .5) * 2;
           this.pointer.ty = (event.clientY / this.height - .5) * 2;
+          this.pointer.cx = event.clientX;
+          this.pointer.cy = event.clientY;
+          this.pointer.inside = true;
+          const now = performance.now();
+          const distance = Math.hypot(event.clientX - this.lastTrail.x, event.clientY - this.lastTrail.y);
+          if (this.config().interactive && (distance > 5 || now - this.lastTrail.time > 34)) {
+            this.trail.push({ x: event.clientX, y: event.clientY, born: now, size: .7 + Math.random() * .7 });
+            this.trail.splice(0, Math.max(0, this.trail.length - this.config().trail));
+            this.lastTrail = { x: event.clientX, y: event.clientY, time: now };
+          }
         }, { passive: true });
-        window.addEventListener("pointerleave", () => { this.pointer.tx = 0; this.pointer.ty = 0; });
+        window.addEventListener("pointerdown", (event) => {
+          if (!this.config().interactive || event.pointerType === "touch") return;
+          this.bursts.push({ x: event.clientX, y: event.clientY, born: performance.now(), seed: Math.random() * Math.PI * 2 });
+          if (this.bursts.length > 3) this.bursts.shift();
+        }, { passive: true });
+        document.documentElement.addEventListener("mouseleave", () => {
+          this.pointer.tx = 0;
+          this.pointer.ty = 0;
+          this.pointer.inside = false;
+        });
       }
+      window.addEventListener("scroll", () => { this.scrollY = window.scrollY; }, { passive: true });
       document.addEventListener("visibilitychange", () => document.hidden ? this.stop() : this.start());
       window.addEventListener("pagehide", () => this.stop(), { once: true });
       window.addEventListener("xiayu:theme", () => this.buildNebula());
@@ -183,7 +211,7 @@
     }
 
     launchMeteor(now) {
-      if (!this.config().meteors || this.meteors.length >= 2) return;
+      if (!this.config().meteors || this.meteors.length >= this.config().maxMeteors) return;
       const fromRight = Math.random() > .45;
       this.meteors.push({
         x: fromRight ? this.width * (.55 + Math.random() * .5) : this.width * Math.random() * .35,
@@ -195,6 +223,74 @@
         duration: 1100 + Math.random() * 700
       });
       this.nextMeteor = now + 12000 + Math.random() * 15000;
+    }
+
+    drawTrail(now) {
+      const cfg = this.config();
+      if (!cfg.interactive || !this.trail.length) return;
+      const lifetime = Number(this.canvas.dataset.trailLifetime || 620);
+      this.trail = this.trail.filter((point) => now - point.born < lifetime);
+      if (!this.trail.length) return;
+      const ctx = this.ctx;
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.lineCap = "round";
+      for (let index = 1; index < this.trail.length; index += 1) {
+        const from = this.trail[index - 1];
+        const to = this.trail[index];
+        const life = 1 - clamp((now - to.born) / lifetime, 0, 1);
+        const sequence = index / this.trail.length;
+        ctx.strokeStyle = index % 3 === 0
+          ? `rgba(255,151,225,${life * sequence * .34})`
+          : `rgba(117,216,255,${life * sequence * .42})`;
+        ctx.lineWidth = .55 + sequence * 1.35;
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.quadraticCurveTo((from.x + to.x) / 2, (from.y + to.y) / 2 - 1.5, to.x, to.y);
+        ctx.stroke();
+        if (index % 3 === 0) {
+          const size = 4 + to.size * 5 * life;
+          ctx.globalAlpha = life * sequence * .75;
+          ctx.drawImage(this.sprites[index % this.sprites.length].sprite, to.x - size / 2, to.y - size / 2, size, size);
+        }
+      }
+      const head = this.trail[this.trail.length - 1];
+      const headLife = 1 - clamp((now - head.born) / lifetime, 0, 1);
+      const headSize = 13 + headLife * 8;
+      ctx.globalAlpha = headLife;
+      ctx.drawImage(this.sprites[3].sprite, head.x - headSize / 2, head.y - headSize / 2, headSize, headSize);
+      ctx.restore();
+    }
+
+    drawBursts(now) {
+      if (!this.config().interactive || !this.bursts.length) return;
+      const ctx = this.ctx;
+      const duration = 760;
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      this.bursts = this.bursts.filter((burst) => {
+        const progress = (now - burst.born) / duration;
+        if (progress >= 1) return false;
+        const fade = 1 - progress;
+        const radius = 9 + progress * 48;
+        ctx.globalAlpha = fade * .42;
+        ctx.strokeStyle = progress < .45 ? "#79dcff" : "#ff9cde";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(burst.x, burst.y, radius, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let index = 0; index < 7; index += 1) {
+          const angle = burst.seed + index / 7 * Math.PI * 2;
+          const distance = 8 + progress * (28 + (index % 3) * 9);
+          const x = burst.x + Math.cos(angle) * distance;
+          const y = burst.y + Math.sin(angle) * distance;
+          const size = 5 + (index % 2) * 3;
+          ctx.globalAlpha = fade * .7;
+          ctx.drawImage(this.sprites[index % this.sprites.length].sprite, x - size / 2, y - size / 2, size, size);
+        }
+        return true;
+      });
+      ctx.restore();
     }
 
     draw(now, once = false) {
@@ -213,7 +309,7 @@
 
       if (cfg.nebula) {
         const driftX = Math.sin(now * .000025) * 32;
-        const driftY = Math.cos(now * .00002) * 18;
+        const driftY = Math.cos(now * .00002) * 18 - (this.scrollY % 1800) * .012;
         ctx.globalAlpha = this.home ? .78 : .28;
         ctx.globalCompositeOperation = "screen";
         ctx.drawImage(this.nebula, -55 + driftX, -35 + driftY, this.width + 110, this.height + 70);
@@ -230,8 +326,19 @@
         if (star.x > this.width + 20) star.x = -20;
         if (star.y > this.height + 20) { star.y = -20; star.x = Math.random() * this.width; }
         const twinkle = .45 + Math.sin(now * .0012 + star.phase) * .28;
-        const offsetX = this.pointer.x * star.depth * 12;
-        const offsetY = this.pointer.y * star.depth * 8;
+        let offsetX = this.pointer.x * star.depth * 12;
+        let offsetY = this.pointer.y * star.depth * 8 + (this.scrollY % Math.max(this.height, 1)) * star.depth * .018;
+        if (cfg.interactive && this.pointer.inside) {
+          const dx = star.x - this.pointer.cx;
+          const dy = star.y - this.pointer.cy;
+          const distanceSquared = dx * dx + dy * dy;
+          if (distanceSquared > 1 && distanceSquared < 11000) {
+            const force = (1 - distanceSquared / 11000) * 7 * star.depth;
+            const distance = Math.sqrt(distanceSquared);
+            offsetX += dx / distance * force;
+            offsetY += dy / distance * force;
+          }
+        }
         const size = 8 + star.size * 6;
         ctx.globalAlpha = clamp(twinkle * (.5 + star.depth * .55), .12, 1);
         ctx.drawImage(this.sprites[star.sprite].sprite, star.x + offsetX - size/2, star.y + offsetY - size/2, size, size);
@@ -256,6 +363,8 @@
         ctx.stroke();
         return true;
       });
+      this.drawTrail(now);
+      this.drawBursts(now);
 
       const cost = performance.now() - start;
       if (this.tier === "high" || this.tier === "medium") {
@@ -317,8 +426,8 @@
     const y = window.scrollY;
     navbar?.classList.toggle("is-scrolled", y > 28);
     if (body.classList.contains("page-post") && window.innerWidth < 701) {
-      navbar?.classList.toggle("is-hidden", y > previousScroll + 12 && y > 120);
-      if (y < previousScroll - 12 || y < 50) navbar?.classList.remove("is-hidden");
+      if (y > previousScroll && y > 100) navbar?.classList.add("is-hidden");
+      if (y < previousScroll || y < 45) navbar?.classList.remove("is-hidden");
     }
     previousScroll = y;
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -339,6 +448,19 @@
     if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
   }, { passive: true });
   updateScroll();
+
+  const orbitLinks = [...document.querySelectorAll("[data-orbit-link]")];
+  if (orbitLinks.length && "IntersectionObserver" in window) {
+    const orbitObserver = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      orbitLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.orbitLink === visible.target.id));
+    }, { rootMargin: "-28% 0px -52%", threshold: [0, .15, .4] });
+    orbitLinks.forEach((link) => {
+      const section = document.getElementById(link.dataset.orbitLink);
+      if (section) orbitObserver.observe(section);
+    });
+  }
 
   const menuButton = document.querySelector("[data-menu-toggle]");
   const mobileMenu = document.querySelector("[data-mobile-menu]");
@@ -660,14 +782,16 @@
     results[activeResult].scrollIntoView({ block: "nearest" });
   });
 
-  document.querySelectorAll("[data-archive-filter] button").forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      document.querySelectorAll("[data-archive-filter] button").forEach((item) => item.classList.toggle("is-active", item === button));
-      document.querySelectorAll("[data-archive-item]").forEach((item) => { item.hidden = filter !== "all" && item.dataset.category !== filter; });
-      document.querySelectorAll(".archive-year").forEach((year) => { year.hidden = !year.querySelector("[data-archive-item]:not([hidden])"); });
-    });
-  });
+  const archiveButtons = [...document.querySelectorAll("[data-archive-filter] button")];
+  const applyArchiveFilter = (button) => {
+    if (!button) return;
+    const filter = button.dataset.filter;
+    archiveButtons.forEach((item) => item.classList.toggle("is-active", item === button));
+    document.querySelectorAll("[data-archive-item]").forEach((item) => { item.hidden = filter !== "all" && item.dataset.category !== filter; });
+    document.querySelectorAll(".archive-year").forEach((year) => { year.hidden = !year.querySelector("[data-archive-item]:not([hidden])"); });
+  };
+  archiveButtons.forEach((button) => button.addEventListener("click", () => applyArchiveFilter(button)));
+  if (archiveButtons.length && location.hash) applyArchiveFilter(document.getElementById(location.hash.slice(1)));
 
   const postContent = document.querySelector("[data-post-content]");
   if (postContent) {
@@ -680,7 +804,11 @@
     });
     const headings = [...postContent.querySelectorAll("h2, h3")];
     const toc = document.querySelector("[data-post-toc]");
-    if (!headings.length) toc?.classList.add("is-empty");
+    const postLayout = postContent.closest(".post-layout");
+    if (!headings.length) {
+      toc?.classList.add("is-empty");
+      postLayout?.classList.add("has-no-toc");
+    }
     else {
       const tocNav = toc.querySelector("nav");
       headings.forEach((heading,index) => {
@@ -724,4 +852,6 @@
     body.classList.add("is-leaving");
     window.setTimeout(() => { location.href = url.href; }, reducedQuery.matches ? 0 : 360);
   });
+
+  root.classList.add("js-ready");
 })();
