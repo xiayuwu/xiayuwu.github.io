@@ -77,6 +77,7 @@ export class CinematicRouter extends EventTarget {
       await this.beforeSwap?.({ fromPage, nextPage, url });
       currentView.replaceWith(document.importNode(nextView, true));
       this.updateHead(nextDocument);
+      document.body.className = nextDocument.body.className;
       if (historyMode === "push") history.pushState({ xiayu: true, scrollY: 0 }, "", url.href);
       await this.afterSwap?.({ fromPage, nextPage, url });
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -97,10 +98,22 @@ export class CinematicRouter extends EventTarget {
 
   updateHead(nextDocument) {
     document.title = nextDocument.title;
-    ["meta[name='description']", "link[rel='canonical']"].forEach((selector) => {
+    [
+      "meta[name='description']",
+      "meta[property='og:title']",
+      "meta[property='og:description']",
+      "meta[property='og:url']",
+      "meta[property='og:image']",
+      "meta[name='twitter:title']",
+      "meta[name='twitter:description']",
+      "meta[name='twitter:image']",
+      "link[rel='canonical']"
+    ].forEach((selector) => {
       const current = document.head.querySelector(selector);
       const next = nextDocument.head.querySelector(selector);
       if (current && next) current.replaceWith(document.importNode(next, true));
+      else if (!current && next) document.head.appendChild(document.importNode(next, true));
+      else if (current && !next) current.remove();
     });
   }
 

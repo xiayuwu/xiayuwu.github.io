@@ -1,0 +1,18 @@
+<aside class="reader-toolbar" aria-label="阅读工具">
+  <button type="button" data-favorite-post aria-pressed="false" title="收藏文章">
+    {% include shared/icon.html name='heart' %}
+    <span class="sr-only">收藏</span>
+  </button>
+  <button type="button" data-share-post title="分享文章">
+    {% include shared/icon.html name='share' %}
+    <span class="sr-only">分享</span>
+  </button>
+  <div class="reader-font-menu" role="group" aria-label="正文字号">
+    <button type="button" data-font-scale="0.9" aria-pressed="false" aria-label="使用较小字号">小</button>
+    <button type="button" data-font-scale="1" aria-pressed="true" aria-label="使用标准字号">中</button>
+    <button type="button" data-font-scale="1.2" aria-pressed="false" aria-label="使用较大字号">大</button>
+  </div>
+  <button class="reader-top" type="button" data-reader-top aria-label="返回文章顶部" title="返回顶部">
+    {% include shared/icon.html name='top' %}
+  </button>
+</aside>

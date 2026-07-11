@@ -1,0 +1,19 @@
+<button class="mobile-toc-button" type="button" data-toc-open aria-controls="mobile-article-toc" aria-expanded="false">
+  <span>目录</span>
+  <b>章节导航</b>
+</button>
+
+<div class="mobile-toc-drawer" id="mobile-article-toc" data-toc-drawer role="dialog" aria-modal="true" aria-labelledby="mobile-toc-title" aria-hidden="true">
+  <div class="mobile-toc-sheet">
+    <header>
+      <div>
+        <small>CONTENTS</small>
+        <strong id="mobile-toc-title">文章目录</strong>
+      </div>
+      <button type="button" data-toc-close aria-label="关闭文章目录">
+        {% include shared/icon.html name='close' %}
+      </button>
+    </header>
+    <nav data-toc-drawer-nav aria-label="移动端文章章节"></nav>
+  </div>
+</div>

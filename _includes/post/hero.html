@@ -1,0 +1,45 @@
+{% assign post_category = page.categories | first | default: '夏鱼随笔' %}
+{% if page.wordpress_id %}
+  {% assign signal_id = page.wordpress_id %}
+{% else %}
+  {% assign signal_id = page.date | date: '%y%m%d' %}
+{% endif %}
+<header class="post-hero-cinematic{% unless page.image %} has-no-cover{% endunless %}" aria-labelledby="post-title">
+  {% if page.image %}
+    <div class="post-hero-media" aria-hidden="true">
+      {% capture cover_alt %}《{{ page.title }}》文章封面{% endcapture %}
+      {% assign cover_alt = cover_alt | strip %}
+      {% include shared/responsive-image.html src=page.image alt=cover_alt sizes='100vw' loading='eager' fetchpriority='high' %}
+    </div>
+  {% endif %}
+
+  <div class="post-hero-grid">
+    <div class="post-hero-index" aria-hidden="true">SIGNAL / {{ signal_id }}</div>
+
+    <div class="post-hero-copy">
+      <a class="post-return" href="{{ '/archive/' | relative_url }}" data-route-reveal>
+        <span aria-hidden="true">←</span>
+        返回文章宇宙
+      </a>
+      <p class="post-kicker" data-route-reveal>
+        <span>{{ post_category | escape }}</span>
+        <span>XIAYU ARCHIVE</span>
+      </p>
+      <h1 id="post-title" data-transition-title data-route-reveal>{{ page.title | escape }}</h1>
+      {% if page.description and page.description != '' %}
+        <p class="post-description" data-route-reveal>{{ page.description | strip_html | escape }}</p>
+      {% endif %}
+      <div class="post-meta-line" data-route-reveal aria-label="文章信息">
+        <span>作者 · {{ site.data.site_ui.site.author | default: site.author | default: '夏鱼' | escape }}</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y 年 %m 月 %d 日' }}</time>
+        <span>{{ include.reading_minutes }} 分钟阅读</span>
+        <span>约 {{ include.character_count }} 字</span>
+      </div>
+    </div>
+
+    <div class="post-current" aria-hidden="true">
+      <span>NOW READING</span>
+      <strong data-current-heading>文章开场</strong>
+    </div>
+  </div>
+</header>

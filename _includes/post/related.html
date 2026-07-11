@@ -1,0 +1,20 @@
+{% if site.related_posts.size > 0 %}
+  <section class="related-signals" aria-labelledby="related-signals-title">
+    <header>
+      <div>
+        <small>RELATED SIGNALS</small>
+        <h2 id="related-signals-title">继续漫游</h2>
+      </div>
+      <p>也许下一段文字，正好与你此刻的心情相遇。</p>
+    </header>
+    <div class="related-list">
+      {% for post in site.related_posts limit:3 %}
+        <a href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+          <strong data-shared-title>{{ post.title | escape }}</strong>
+          <span>READ SIGNAL →</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

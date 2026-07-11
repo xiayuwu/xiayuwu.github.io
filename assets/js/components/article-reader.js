@@ -85,7 +85,17 @@ export const mountArticleReader = (root, scope, profile) => {
   scope.listen(tocOpen, "click", () => setToc(true));
   scope.listen(tocClose, "click", () => setToc(false));
   scope.listen(tocDrawer, "click", (event) => { if (event.target === tocDrawer || event.target.closest("a")) setToc(false); });
-  scope.listen(document, "keydown", (event) => { if (event.key === "Escape" && tocDrawer?.classList.contains("is-open")) setToc(false); });
+  scope.listen(document, "keydown", (event) => {
+    if (!tocDrawer?.classList.contains("is-open")) return;
+    if (event.key === "Escape") { setToc(false); return; }
+    if (event.key !== "Tab") return;
+    const focusable = [...tocDrawer.querySelectorAll("a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])")];
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
 
   if (headings.length && "IntersectionObserver" in window) {
     const headingObserver = new IntersectionObserver((entries) => {
@@ -105,6 +115,8 @@ export const mountArticleReader = (root, scope, profile) => {
 
   const images = [...content.querySelectorAll("img")];
   images.forEach((image, index) => {
+    if (!image.getAttribute("src") && image.dataset.src) image.src = image.dataset.src;
+    if (!image.getAttribute("srcset") && image.dataset.srcset) image.srcset = image.dataset.srcset;
     if (index > 0) image.loading = "lazy";
     image.decoding = "async";
     if (!image.alt) image.alt = `${post.title}中的图片`;

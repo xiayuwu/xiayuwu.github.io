@@ -1,0 +1,23 @@
+{% if page.previous or page.next %}
+  <nav class="post-pager" aria-label="上一篇与下一篇文章">
+    {% if page.previous %}
+      <a href="{{ page.previous.url | relative_url }}" rel="prev">
+        <small>上一篇 · PREVIOUS</small>
+        <strong data-shared-title>{{ page.previous.title | escape }}</strong>
+        <span aria-hidden="true">← 更早的信号</span>
+      </a>
+    {% else %}
+      <span aria-hidden="true"></span>
+    {% endif %}
+
+    {% if page.next %}
+      <a href="{{ page.next.url | relative_url }}" rel="next">
+        <small>下一篇 · NEXT</small>
+        <strong data-shared-title>{{ page.next.title | escape }}</strong>
+        <span aria-hidden="true">更新的信号 →</span>
+      </a>
+    {% else %}
+      <span aria-hidden="true"></span>
+    {% endif %}
+  </nav>
+{% endif %}

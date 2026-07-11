@@ -1,10 +1,54 @@
 ---
 layout: default
 title: 迷失在星海
+description: 你似乎暂时偏离了夏鱼屋的航线。
 permalink: /404.html
 page_kind: not-found
 ---
-<main class="lost-world">
-  <div class="lost-planet" aria-hidden="true"><i></i><b></b></div>
-  <div class="lost-copy reveal-cluster"><p class="section-kicker"><i></i>LOST IN THE UNIVERSE</p><h1>4<span>0</span>4</h1><h2>你似乎迷失在了星海里。</h2><p>这颗星球没有你要找的页面，但回家的航线仍然亮着。</p><div class="hero-actions"><a class="glass-button primary" href="{{ '/' | relative_url }}"><span>返回夏鱼屋</span><b>→</b></a>{% assign random_post = site.posts | first %}<a class="glass-button" href="{{ random_post.url | relative_url }}"><span>随便读一篇</span><b>✦</b></a></div></div>
-</main>
+<div class="lost-page" aria-labelledby="lost-title">
+  <div class="lost-constellation" aria-hidden="true">
+    <svg viewBox="0 0 520 600" role="img">
+      <path d="M42 118 L146 76 L228 176 L344 128 L472 210 L378 326 L458 472 L292 516 L194 402 L66 454 L116 286 Z"></path>
+      <path d="M146 76 L194 402 M228 176 L378 326 M116 286 L344 128 M292 516 L472 210"></path>
+      <circle cx="42" cy="118" r="3"></circle>
+      <circle cx="146" cy="76" r="5"></circle>
+      <circle cx="228" cy="176" r="3"></circle>
+      <circle cx="344" cy="128" r="4"></circle>
+      <circle cx="472" cy="210" r="3"></circle>
+      <circle cx="378" cy="326" r="5"></circle>
+      <circle cx="458" cy="472" r="3"></circle>
+      <circle cx="292" cy="516" r="4"></circle>
+      <circle cx="194" cy="402" r="3"></circle>
+      <circle cx="66" cy="454" r="4"></circle>
+      <circle cx="116" cy="286" r="3"></circle>
+    </svg>
+    <span class="lost-plane">➤</span>
+  </div>
+
+  <section class="lost-copy">
+    <small>LOST IN THE UNIVERSE</small>
+    <h1 aria-hidden="true">404</h1>
+    <h2 id="lost-title">你似乎迷失在了星海里。</h2>
+    <p>这片坐标没有找到对应的页面。别担心，回到夏鱼屋的航线仍然亮着，也可以让星图替你挑选下一段故事。</p>
+    <div class="lost-actions">
+      <a class="glass-button primary" href="{{ '/' | relative_url }}"><span>返回夏鱼屋</span><b aria-hidden="true">←</b></a>
+      <button class="glass-button" type="button" data-random-post><span>随机读一篇</span><b aria-hidden="true">✦</b></button>
+    </div>
+
+    <div class="lost-recommendations">
+      <span>RECENT SIGNALS / 最近抵达</span>
+      <div>
+        {% for post in site.posts limit: 3 %}
+          <a href="{{ post.url | relative_url }}" data-article-link>
+            <span>{{ post.title }}</span>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" data-random-posts>
+    [{% for post in site.posts %}{"title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+  </script>
+</div>
