@@ -1,0 +1,25 @@
+<section class="category-scene" id="categories" data-scene data-scene-tone="0.57" data-scene-density="0.82" data-scene-label="CATEGORY">
+  <div class="scene-shell">
+    {% include shared/scene-heading.html number='03' eyebrow='CATEGORY UNIVERSE' title='沿着不同轨道，抵达内容的另一面。' description='这些是对文章主题的展示归类；原始文章分类与历史数据仍完整保留。' %}
+    <div class="category-galaxy">
+      <svg viewBox="0 0 1200 640" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="600" cy="320" rx="530" ry="210"></ellipse><ellipse cx="600" cy="320" rx="365" ry="285"></ellipse><path d="M70 420 C300 160 830 100 1130 300"></path></svg>
+      {% for category in site.data.site_ui.categories %}
+        {% assign category_count = 0 %}
+        {% for post in site.posts %}
+          {% assign display_type = 'notes' %}
+          {% assign lower_title = post.title | downcase %}
+          {% if post.title contains '回忆录' %}{% assign display_type = 'memoir' %}
+          {% elsif lower_title contains 'eva' or lower_title contains 'vrc' or lower_title contains 'doro' or post.title contains '好感度' %}{% assign display_type = 'anime' %}
+          {% elsif post.image %}{% assign display_type = 'gallery' %}{% endif %}
+          {% if display_type == category.slug %}{% assign category_count = category_count | plus: 1 %}{% endif %}
+        {% endfor %}
+        <a class="galaxy-station station-{{ category.color }} station-{{ forloop.index }}" href="{{ '/archive/' | relative_url }}#{{ category.slug }}" style="--station-count:{{ category_count }}" data-reveal="orbit">
+          <span class="station-orbit"><i></i><b></b></span>
+          <span class="station-core">{{ category.icon }}</span>
+          <div><small>{{ category.code }}</small><strong>{{ category.name }}</strong><p>{{ category.description }}</p><b>{{ category_count }} 篇信号</b></div>
+        </a>
+      {% endfor %}
+      <div class="galaxy-axis" aria-hidden="true"><span>CONTENT / AXIS</span><i></i></div>
+    </div>
+  </div>
+</section>

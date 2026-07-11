@@ -1,0 +1,22 @@
+<section class="constellation-scene" id="constellation" data-scene data-scene-tone="0.44" data-scene-density="0.66" data-scene-label="CONSTELLATION">
+  <div class="scene-shell">
+    {% include shared/scene-heading.html number='02' eyebrow=site.data.site_ui.constellation.eyebrow title=site.data.site_ui.constellation.title description=site.data.site_ui.constellation.description align='split' %}
+    <div class="article-constellation" data-constellation-map>
+      <svg class="constellation-lines" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M80 188 C190 95 290 155 372 250 S560 382 632 205 S850 90 932 218 S1065 420 1130 332"></path>
+        <path d="M115 520 C260 430 310 570 448 490 S630 390 735 530 S948 610 1095 500"></path>
+        <path d="M372 250 C430 360 410 430 448 490 M632 205 C670 320 680 420 735 530 M932 218 C900 325 930 420 1095 500"></path>
+      </svg>
+      {% for post in site.posts limit:9 %}
+        <a class="constellation-node node-{{ forloop.index }}" href="{{ post.url | relative_url }}" data-article-link data-transition-key="{{ post.url }}" data-reveal="constellation" style="--node-index:{{ forloop.index }}">
+          <span class="node-star"><i></i><b></b></span>
+          <small>{{ post.date | date: '%Y.%m.%d' }}</small>
+          <strong data-shared-title>{{ post.title }}</strong>
+          <em>READ SIGNAL ↗</em>
+        </a>
+      {% endfor %}
+      <div class="constellation-center" aria-hidden="true"><span>XIAYU</span><b>{{ site.posts.size }}</b><small>STORIES IN ORBIT</small></div>
+    </div>
+    <a class="archive-portal" href="{{ '/archive/' | relative_url }}"><span>打开完整文章星图</span><i></i><b>{{ site.posts.size }} 篇</b></a>
+  </div>
+</section>

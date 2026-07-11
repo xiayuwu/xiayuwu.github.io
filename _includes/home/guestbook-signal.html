@@ -1,0 +1,11 @@
+<section class="guestbook-scene" id="guestbook" data-scene data-scene-tone="0.8" data-scene-density="0.58" data-scene-label="SIGNAL">
+  <div class="guestbook-stage scene-shell">
+    <div class="guestbook-copy"><p class="scene-mini-index">07 / {{ site.data.site_ui.guestbook.eyebrow }}</p><h2 data-reveal="mask">{{ site.data.site_ui.guestbook.title }}</h2><p data-reveal="line">{{ site.data.site_ui.guestbook.description }}</p><div class="saved-signals" data-saved-letters aria-live="polite"></div></div>
+    <form class="signal-composer" data-letter-form data-reveal="image">
+      <span class="composer-number">TRANSMISSION / 01</span>
+      <label><span>你的署名</span><input name="name" maxlength="24" placeholder="匿名旅人" required autocomplete="nickname"></label>
+      <label><span>想发送的话</span><textarea name="message" maxlength="280" rows="6" placeholder="把此刻的一点心情发送到星海……" required></textarea></label>
+      <div><p data-letter-status aria-live="polite"></p><button class="cinematic-button button-primary" type="submit" data-magnetic><span>发送本地信号</span><b>✦</b></button></div>
+    </form>
+  </div>
+</section>

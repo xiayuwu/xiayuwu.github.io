@@ -1,0 +1,5 @@
+<header class="scene-heading{% if include.align %} scene-heading-{{ include.align }}{% endif %}" data-reveal="mask">
+  <div class="scene-heading-index"><span>{{ include.number }}</span><i></i></div>
+  <div><p>{{ include.eyebrow }}</p><h2>{{ include.title }}</h2></div>
+  {% if include.description %}<p class="scene-heading-description">{{ include.description }}</p>{% endif %}
+</header>

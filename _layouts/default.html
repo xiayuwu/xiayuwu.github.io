@@ -1,29 +1,65 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'zh-CN' }}" data-theme="dark">
+<html lang="{{ site.lang | default: 'zh-CN' }}" data-theme="{{ site.data.site_ui.theme.default | default: 'dark' }}" data-motion="{{ site.data.site_ui.motion.default | default: 'standard' }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#050816">
-    <script>try{document.documentElement.dataset.theme=localStorage.getItem('xiayu-theme')||'dark'}catch(e){}</script>
+    <meta name="theme-color" content="{{ site.data.site_ui.theme.dark.background }}">
+    <meta name="application-name" content="{{ site.data.site_ui.site.name }}">
+    <script>
+      document.documentElement.classList.add('js');
+      try {
+        const theme = localStorage.getItem('xiayu-theme');
+        const motion = localStorage.getItem('xiayu-motion-level');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+        if (['full','standard','minimal','off'].includes(motion)) document.documentElement.dataset.motion = motion;
+      } catch (_) {}
+      window.__xiayuBootTimer = window.setTimeout(() => document.documentElement.classList.add('cinematic-failed'), 8000);
+    </script>
     {% seo %}
-    <link rel="preload" href="{{ site.data.site_ui.hero.character_image | relative_url }}" as="image">
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=world-3">
+    {% if page.page_kind == 'home' %}<link rel="preload" href="{{ site.data.site_ui.hero.character_image | relative_url }}" as="image" fetchpriority="high">{% endif %}
+    <style>
+      :root {
+        --theme-dark-background: {{ site.data.site_ui.theme.dark.background }};
+        --theme-dark-surface: {{ site.data.site_ui.theme.dark.surface }};
+        --theme-dark-blue: {{ site.data.site_ui.theme.dark.blue }};
+        --theme-dark-pink: {{ site.data.site_ui.theme.dark.pink }};
+        --theme-dark-purple: {{ site.data.site_ui.theme.dark.purple }};
+        --theme-light-background: {{ site.data.site_ui.theme.light.background }};
+        --theme-light-surface: {{ site.data.site_ui.theme.light.surface }};
+        --theme-light-blue: {{ site.data.site_ui.theme.light.blue }};
+        --theme-light-pink: {{ site.data.site_ui.theme.light.pink }};
+        --theme-light-purple: {{ site.data.site_ui.theme.light.purple }};
+      }
+    </style>
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=cinematic-1">
+    <link rel="stylesheet" href="{{ '/assets/css/cinematic/layout.css' | relative_url }}?v=cinematic-1">
+    <link rel="stylesheet" href="{{ '/assets/css/cinematic/components.css' | relative_url }}?v=cinematic-1">
+    <link rel="stylesheet" href="{{ '/assets/css/cinematic/home.css' | relative_url }}?v=cinematic-1">
+    <link rel="stylesheet" href="{{ '/assets/css/cinematic/pages.css' | relative_url }}?v=cinematic-1">
+    <link rel="stylesheet" href="{{ '/assets/css/cinematic/motion.css' | relative_url }}?v=cinematic-1">
+    <link rel="stylesheet" href="{{ '/assets/css/cinematic/responsive.css' | relative_url }}?v=cinematic-1">
     {% feed_meta %}
   </head>
-  <body class="page-{{ page.page_kind | default: page.layout | default: 'default' }}">
+  <body class="page-{{ page.page_kind | default: page.layout | default: 'page' }}">
     <a class="skip-link" href="#main-content">跳到主要内容</a>
-    {% include loading-screen.html %}
-    <div class="universe-backdrop" aria-hidden="true">
-      <canvas data-universe-canvas data-stars-desktop="{{ site.data.site_ui.animation.desktop_stars }}" data-stars-medium="{{ site.data.site_ui.animation.medium_stars }}" data-stars-mobile="{{ site.data.site_ui.animation.mobile_stars }}" data-max-meteors="{{ site.data.site_ui.animation.max_meteors }}" data-trail-length="{{ site.data.site_ui.animation.trail_length }}" data-trail-lifetime="{{ site.data.site_ui.animation.trail_lifetime }}"></canvas>
-      <div class="cursor-aura" data-cursor-aura></div>
-      <div class="noise-layer"></div>
-    </div>
-    <div class="reading-progress" aria-hidden="true"><i data-reading-progress></i></div>
-    {% include navbar.html %}
-    <div id="main-content" class="site-content">{{ content }}</div>
-    {% include site-footer.html %}
-    {% include music-player.html %}
-    {% include search-modal.html %}
-    <script src="{{ '/assets/js/main.js' | relative_url }}?v=world-3" defer></script>
+    {% include shell/loader.html %}
+    {% include shell/universe.html %}
+    <div data-reading-progress aria-hidden="true"></div>
+    {% include shell/transition-stage.html %}
+    {% include shell/cursor.html %}
+    {% include shell/navigation.html %}
+    <main class="app-main" id="main-content">
+      <div class="cinematic-view" data-router-view data-page="{{ page.page_kind | default: page.layout | default: 'page' }}" tabindex="-1">
+        {{ content }}
+      </div>
+    </main>
+    {% include shell/site-footer.html %}
+    {% include shell/search-palette.html %}
+    {% include shell/preferences.html %}
+    {% include shell/music-player.html %}
+    {% include shell/lightbox.html %}
+    {% include shell/route-error.html %}
+    {% include shell/toast.html %}
+    <script type="module" src="{{ '/assets/js/core/app.js' | relative_url }}?v=cinematic-1"></script>
   </body>
 </html>

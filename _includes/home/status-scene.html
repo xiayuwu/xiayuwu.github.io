@@ -1,0 +1,12 @@
+{% assign total_chars = 0 %}{% for post in site.posts %}{% assign chars = post.content | strip_html | strip_newlines | size %}{% assign total_chars = total_chars | plus: chars %}{% endfor %}
+<section class="status-scene" id="status" data-scene data-scene-tone="0.4" data-scene-density="0.38" data-scene-label="STATUS">
+  <div class="status-stage scene-shell">
+    <div class="status-signal" data-reveal="scale"><span class="status-pulse"><i></i><b></b></span><small>{{ site.data.site_ui.status.eyebrow }}</small><h2>{{ site.data.site_ui.status.title }}</h2><strong>{{ site.data.site_ui.status.mood }}</strong><p>{{ site.data.site_ui.status.activity }}</p><em>{{ site.data.site_ui.status.location }}</em></div>
+    <div class="status-metrics">
+      <article data-reveal="line"><small>POSTS</small><strong data-count-to="{{ site.posts.size }}">0</strong><span>文章总数</span></article>
+      <article data-reveal="line"><small>CHARACTERS</small><strong data-count-to="{{ total_chars }}">0</strong><span>累计字符</span></article>
+      <article data-reveal="line"><small>LAST UPDATE</small><strong>{{ site.posts.first.date | date: '%m.%d' }}</strong><span>{{ site.posts.first.date | date: '%Y' }}</span></article>
+    </div>
+    <div class="recent-reading" data-reveal="line"><header><small>LOCAL MEMORY</small><h3>最近阅读</h3><span>只记录在当前浏览器</span></header><div data-recent-reading></div></div>
+  </div>
+</section>

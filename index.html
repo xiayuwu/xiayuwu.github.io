@@ -1,16 +1,21 @@
 ---
 layout: default
 title: 夏鱼屋
+description: 漂浮在蓝粉星海中的二次元私人空间，记录技术、幻想、生活与散落在宇宙中的心情。
 page_kind: home
 ---
-{% include hero.html %}
-<main class="home-world">
-  {% include section-orbit-nav.html %}
-  {% include featured-articles.html %}
-  {% include article-timeline.html %}
-  {% include category-universe.html %}
-  {% include about-section.html %}
-  {% include gallery-section.html %}
-  {% include stats-section.html %}
-  {% include guestbook-section.html %}
-</main>
+<div class="home-cinematic" data-home-world>
+  <aside class="scene-indicator" data-scene-indicator aria-hidden="true"><b>01</b><i></i><span>ARRIVAL</span></aside>
+  {% include home/cinematic-hero.html %}
+  {% include home/featured-story.html %}
+  {% include home/article-constellation.html %}
+  {% include home/category-galaxy.html %}
+  {% include home/memory-gallery.html %}
+  {% include home/creator-scene.html %}
+  {% include home/status-scene.html %}
+  {% include home/guestbook-signal.html %}
+  {% include home/final-scene.html %}
+  <script type="application/json" data-random-posts>[
+    {% for post in site.posts %}{"title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]</script>
+</div>

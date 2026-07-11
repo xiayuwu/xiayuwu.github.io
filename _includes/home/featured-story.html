@@ -1,0 +1,25 @@
+{% assign lead = site.posts.first %}
+{% assign lead_cover = lead.image | default: site.data.site_ui.gallery[0].src %}
+<section class="story-scene" id="featured-story" data-scene data-scene-tone="0.3" data-scene-density="0.78" data-scene-label="FEATURED">
+  <div class="scene-shell">
+    {% include shared/scene-heading.html number='01' eyebrow=site.data.site_ui.featured.eyebrow title=site.data.site_ui.featured.title description=site.data.site_ui.featured.description %}
+    <article class="featured-story" data-tilt data-transition-key="{{ lead.url }}">
+      <div class="featured-index" aria-hidden="true"><span>F</span><b>01</b></div>
+      <a class="featured-image" data-featured-image data-article-link href="{{ lead.url | relative_url }}" aria-label="阅读《{{ lead.title }}》">
+        {% include shared/responsive-image.html src=lead_cover alt=lead.title loading='lazy' sizes='(max-width: 720px) 100vw, 62vw' class='featured-picture' %}
+        <span class="featured-image-data"><i>REC</i><b>{{ lead.date | date: '%Y.%m.%d' }}</b></span>
+      </a>
+      <div class="featured-copy">
+        <div class="featured-meta"><span>{{ lead.categories | first | default: '星海随笔' }}</span><time datetime="{{ lead.date | date_to_xmlschema }}">{{ lead.date | date: '%Y 年 %m 月 %d 日' }}</time></div>
+        <h3><a href="{{ lead.url | relative_url }}" data-article-link data-shared-title>{{ lead.title }}</a></h3>
+        <p>{{ lead.description | default: lead.excerpt | strip_html | strip_newlines | truncate: 150 }}</p>
+        <a class="story-read-link" href="{{ lead.url | relative_url }}" data-article-link><span>进入这段故事</span><i></i><b>↗</b></a>
+      </div>
+    </article>
+    <div class="featured-side-notes">
+      {% for post in site.posts offset:1 limit:3 %}
+        <a href="{{ post.url | relative_url }}" data-article-link data-reveal="line"><small>0{{ forloop.index | plus: 1 }} / {{ post.date | date: '%m.%d' }}</small><strong data-shared-title>{{ post.title }}</strong><span>{{ post.description | strip_html | strip_newlines | truncate: 48 }}</span><b>↗</b></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

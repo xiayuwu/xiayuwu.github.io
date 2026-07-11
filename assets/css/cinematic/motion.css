@@ -1,0 +1,321 @@
+/*
+ * Motion language for the cinematic shell.
+ * All continuous animation is composited (transform / opacity only) and can be
+ * reduced by both the in-site motion profile and the OS preference.
+ */
+
+/* Initial route arrival ---------------------------------------------------- */
+.cinematic-ready [data-route-reveal] {
+  animation: route-arrive .78s var(--ease-out) both;
+}
+.cinematic-ready [data-route-reveal]:nth-of-type(2) { animation-delay: 70ms; }
+.cinematic-ready [data-route-reveal]:nth-of-type(3) { animation-delay: 135ms; }
+.cinematic-ready [data-route-reveal]:nth-of-type(4) { animation-delay: 200ms; }
+
+.cinematic-ready [data-title-line] > span {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, .72em, 0) rotate(2.5deg);
+  animation: title-character-arrive .76s var(--ease-out) both;
+  animation-delay: calc(120ms + var(--char-index, 0) * 42ms);
+}
+.cinematic-ready [data-title-line]:nth-child(2) > span {
+  animation-delay: calc(250ms + var(--char-index, 0) * 42ms);
+}
+
+/* Viewport reveals. Hidden state is only enabled after JS has mounted, so a
+   script failure never leaves real content inaccessible. */
+.cinematic-ready [data-reveal] {
+  --reveal-delay: 0ms;
+  opacity: 0;
+  transition:
+    opacity .72s var(--ease-out) var(--reveal-delay),
+    transform .82s var(--ease-out) var(--reveal-delay),
+    clip-path .86s var(--ease-out) var(--reveal-delay),
+    filter .72s ease var(--reveal-delay);
+}
+.cinematic-ready [data-reveal="line"] { transform: translate3d(0, 30px, 0); }
+.cinematic-ready [data-reveal="line"]:nth-child(even) { transform: translate3d(22px, 0, 0); }
+.cinematic-ready [data-reveal="image"] {
+  clip-path: inset(7% 8% 7% 8% round 24px);
+  filter: saturate(.62) brightness(.82);
+  transform: scale(.975) translate3d(0, 26px, 0);
+}
+.cinematic-ready [data-reveal="mask"] {
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 24px, 0);
+}
+.cinematic-ready [data-reveal="scale"] { transform: scale(.88); }
+.cinematic-ready [data-reveal="constellation"] {
+  --reveal-delay: calc(var(--node-index, 0) * 52ms);
+  transform: translate3d(0, 18px, 0) scale(.78);
+}
+.cinematic-ready [data-reveal="orbit"] {
+  --reveal-delay: calc(var(--station-count, 0) * 8ms);
+  transform: translate3d(0, 22px, 0) scale(.9) rotate(-2deg);
+}
+.cinematic-ready [data-reveal].is-revealed {
+  opacity: 1;
+  clip-path: inset(0 round 0);
+  filter: none;
+  transform: none;
+}
+
+/* Persistent shell -------------------------------------------------------- */
+.universe-atmosphere i:nth-child(1) { animation: nebula-drift-a 22s ease-in-out infinite alternate; }
+.universe-atmosphere i:nth-child(2) { animation: nebula-drift-b 27s ease-in-out -8s infinite alternate; }
+.universe-atmosphere i:nth-child(3) { animation: nebula-drift-c 31s ease-in-out -13s infinite alternate; }
+.brand-sigil b { animation: orbit-spin 18s linear infinite; }
+.brand-sigil i { animation: star-breathe 3.8s ease-in-out infinite; }
+.mobile-menu-orbit { animation: orbit-spin 42s linear infinite; }
+.mobile-menu-orbit i { animation: orbit-spin-reverse 30s linear infinite; }
+
+.cinematic-nav.is-compact .nav-frame {
+  animation: nav-surface-arrive .46s var(--ease-out) both;
+}
+.nav-icon:active, .cinematic-button:active { transform: translate3d(var(--magnet-x, 0), calc(var(--magnet-y, 0) + 1px), 0) scale(.97); }
+.cinematic-button:focus-visible::before { transform: translateX(120%) skewX(-20deg); }
+
+/* Loader ------------------------------------------------------------------ */
+.loader-star { animation: loader-star 1.55s ease-in-out infinite; }
+.loader-orbit-a { animation: orbit-spin 3.1s linear infinite; }
+.loader-orbit-b { animation: orbit-spin-reverse 4.4s linear infinite; }
+.loader-name span { display: inline-block; animation: loader-letter 1.45s ease-in-out infinite; }
+.loader-name span:nth-child(2) { animation-delay: 110ms; }
+.loader-name span:nth-child(3) { animation-delay: 220ms; }
+.cinematic-loader.is-complete .loader-system { animation: loader-depart .68s var(--ease-out) both; }
+
+/* Home scenes ------------------------------------------------------------- */
+.hero-orbit-system > i:nth-of-type(1) { animation: orbit-spin 36s linear infinite; }
+.hero-orbit-system > i:nth-of-type(2) { animation: orbit-spin-reverse 48s linear infinite; }
+.hero-orbit-system > i:nth-of-type(3) { animation: orbit-spin 27s linear infinite; }
+.hero-moon { animation: moon-breathe 11s ease-in-out infinite alternate; }
+.hero-foreground i { animation: petal-float 7.5s ease-in-out infinite alternate; }
+.hero-foreground i:nth-child(2) { animation-delay: -2.4s; animation-duration: 9s; }
+.hero-foreground i:nth-child(3) { animation-delay: -4.7s; animation-duration: 11s; }
+.hero-foreground span { animation: star-breathe 3s ease-in-out infinite; }
+.hero-scroll i { animation: scroll-ray 2s ease-in-out infinite; }
+
+.node-star { animation: node-breathe 4.2s ease-in-out infinite; animation-delay: calc(var(--node-index, 0) * -310ms); }
+.node-star i { animation: orbit-spin 8s linear infinite; }
+.constellation-center::before { animation: orbit-spin 32s linear infinite; }
+.constellation-center b { animation: star-breathe 5s ease-in-out infinite; }
+
+.station-orbit { animation: orbit-spin 30s linear infinite; }
+.station-2 .station-orbit, .station-4 .station-orbit { animation-name: orbit-spin-reverse; animation-duration: 36s; }
+.station-core { animation: planet-float 6.8s ease-in-out infinite; }
+.station-2 .station-core { animation-delay: -1.8s; }
+.station-3 .station-core { animation-delay: -3.6s; }
+.station-4 .station-core { animation-delay: -5.1s; }
+.galaxy-axis i { animation: scroll-ray 3.4s ease-in-out infinite; }
+
+.creator-moon { animation: moon-breathe 13s ease-in-out -4s infinite alternate; }
+.creator-signature { animation: signature-float 8s ease-in-out infinite alternate; }
+.status-pulse { animation: pulse-orbit 12s linear infinite; }
+.status-pulse::before { animation: orbit-spin-reverse 19s linear infinite; }
+.status-pulse i { animation: signal-breathe 2.8s ease-in-out infinite; }
+.status-pulse b { animation: orbit-dot 5.5s ease-in-out infinite; }
+.final-orbit { animation: orbit-spin 70s linear infinite; }
+.final-orbit i:first-child { animation: orbit-spin-reverse 44s linear infinite; }
+.final-orbit b { animation: moon-breathe 9s ease-in-out infinite alternate; }
+
+/* Components and reading -------------------------------------------------- */
+.music-dock.is-playing .music-orb img,
+.music-dock.is-playing .music-orb > i { animation: orbit-spin 16s linear infinite; }
+.music-dock.is-playing .music-orb::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 50%;
+  animation: music-breathe 2.4s ease-in-out infinite;
+}
+.music-seek i { transition: transform .18s linear; }
+.reader-top { transition: opacity .3s ease, transform .35s var(--ease-out); }
+[data-reading-progress] {
+  position: fixed;
+  z-index: calc(var(--z-nav) + 1);
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  pointer-events: none;
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-violet), var(--accent-pink));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-blue) 58%, transparent);
+}
+.post-content img.is-revealed { animation: reader-image-settle .76s var(--ease-out) both; }
+.lost-plane { animation: lost-plane 7s ease-in-out infinite alternate; }
+.lost-constellation path { animation: constellation-trace 7s linear infinite; }
+
+dialog[open] { animation: dialog-enter .38s var(--ease-out) both; }
+dialog[open]::backdrop { animation: backdrop-enter .3s ease both; }
+.mobile-toc-drawer.is-open { animation: backdrop-enter .3s ease both; }
+
+/* Performance profiles ---------------------------------------------------- */
+html[data-performance="standard"] .universe-atmosphere i { animation-duration: 32s; }
+html[data-performance="standard"] .hero-foreground i:nth-child(n+3) { display: none; }
+html[data-performance="compact"] .universe-atmosphere i,
+html[data-performance="compact"] .hero-moon,
+html[data-performance="compact"] .creator-moon,
+html[data-performance="compact"] .final-orbit b { animation-duration: 38s; }
+html[data-performance="compact"] .hero-orbit-system > i,
+html[data-performance="compact"] .station-orbit,
+html[data-performance="compact"] .constellation-center::before,
+html[data-performance="compact"] .creator-signature,
+html[data-performance="compact"] .status-pulse,
+html[data-performance="compact"] .final-orbit,
+html[data-performance="compact"] .lost-plane { animation: none; }
+html[data-performance="compact"] .hero-foreground i:nth-child(n+2) { display: none; }
+html[data-performance="compact"] .cinematic-ready [data-reveal] {
+  transition-duration: .48s;
+  filter: none;
+}
+html[data-performance="compact"] .cinematic-ready [data-reveal="image"] { clip-path: none; }
+
+html[data-performance="static"] *,
+html[data-performance="static"] *::before,
+html[data-performance="static"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: .001ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+  transition-delay: 0ms !important;
+}
+html[data-performance="static"] .cinematic-ready [data-reveal],
+html[data-performance="static"] .cinematic-ready [data-title-line] > span,
+html[data-performance="static"] .cinematic-ready [data-route-reveal] {
+  opacity: 1 !important;
+  clip-path: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+html[data-performance="static"] .transition-veil,
+html[data-performance="static"] .theme-eclipse,
+html[data-performance="static"] .hero-foreground,
+html[data-performance="static"] .universe-grain { display: none !important; }
+html[data-performance="static"] .post-content img { opacity: 1; clip-path: none; filter: none; }
+
+/* Keyframes --------------------------------------------------------------- */
+@keyframes route-arrive {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes title-character-arrive {
+  0% { opacity: 0; transform: translate3d(0, .72em, 0) rotate(2.5deg); }
+  65% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes nav-surface-arrive {
+  from { opacity: .78; transform: translate3d(0, -5px, 0) scale(.992); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nebula-drift-a {
+  from { opacity: .08; transform: translate3d(-3%, -2%, 0) scale(.96); }
+  to { opacity: .15; transform: translate3d(6%, 4%, 0) scale(1.08); }
+}
+@keyframes nebula-drift-b {
+  from { opacity: .08; transform: translate3d(5%, 4%, 0) scale(1.05); }
+  to { opacity: .14; transform: translate3d(-5%, -3%, 0) scale(.94); }
+}
+@keyframes nebula-drift-c {
+  from { opacity: .06; transform: translate3d(-2%, 5%, 0) scale(.93); }
+  to { opacity: .13; transform: translate3d(3%, -4%, 0) scale(1.07); }
+}
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-spin-reverse { to { transform: rotate(-360deg); } }
+@keyframes star-breathe {
+  0%, 100% { opacity: .48; transform: scale(.82); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes loader-star {
+  0%, 100% { transform: scale(.72); opacity: .68; }
+  50% { transform: scale(1); opacity: 1; }
+}
+@keyframes loader-safety-exit { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@keyframes loader-letter {
+  0%, 100% { opacity: .45; transform: translate3d(0, 3px, 0); }
+  50% { opacity: 1; transform: none; }
+}
+@keyframes loader-depart {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes moon-breathe {
+  from { opacity: .72; transform: scale(.97); }
+  to { opacity: 1; transform: scale(1.025); }
+}
+@keyframes petal-float {
+  from { opacity: .25; translate: -4px 10px; rotate: -8deg; }
+  to { opacity: .78; translate: 9px -14px; rotate: 19deg; }
+}
+@keyframes scroll-ray {
+  0%, 100% { opacity: .2; transform: scaleY(.25); }
+  45% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes node-breathe {
+  0%, 100% { opacity: .62; filter: brightness(.82); }
+  50% { opacity: 1; filter: brightness(1.2); }
+}
+@keyframes planet-float {
+  0%, 100% { transform: translate3d(0, -3px, 0); }
+  50% { transform: translate3d(0, 5px, 0); }
+}
+@keyframes signature-float {
+  from { transform: translate3d(-5px, 7px, 0) rotate(-7deg); opacity: .62; }
+  to { transform: translate3d(7px, -5px, 0) rotate(-5deg); opacity: .95; }
+}
+@keyframes pulse-orbit { to { rotate: 360deg; } }
+@keyframes signal-breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(.76); opacity: .65; }
+  50% { transform: translate(-50%, -50%) scale(1.14); opacity: 1; }
+}
+@keyframes orbit-dot {
+  0%, 100% { transform: translate3d(-5px, 3px, 0); }
+  50% { transform: translate3d(7px, -8px, 0); }
+}
+@keyframes music-breathe {
+  0%, 100% { opacity: .18; transform: scale(.88); }
+  50% { opacity: .72; transform: scale(1); }
+}
+@keyframes reader-image-settle {
+  from { opacity: .35; transform: translate3d(0, 12px, 0) scale(.99); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lost-plane {
+  from { transform: translate3d(-10px, 8px, 0) rotate(-22deg); }
+  to { transform: translate3d(18px, -14px, 0) rotate(-14deg); }
+}
+@keyframes constellation-trace { to { stroke-dashoffset: -170; } }
+@keyframes dialog-enter {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .cinematic-ready [data-reveal],
+  .cinematic-ready [data-title-line] > span,
+  .cinematic-ready [data-route-reveal],
+  .post-content img {
+    opacity: 1 !important;
+    clip-path: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  .transition-veil, .theme-eclipse, .hero-foreground, .universe-grain { display: none !important; }
+}
+
+@media (forced-colors: active) {
+  [data-reading-progress], .node-star, .station-core, .status-pulse i { forced-color-adjust: auto; }
+}

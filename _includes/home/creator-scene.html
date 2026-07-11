@@ -1,0 +1,17 @@
+<section class="creator-scene" id="creator" data-scene data-scene-tone="0.62" data-scene-density="0.44" data-scene-label="CREATOR">
+  <div class="creator-stage scene-shell">
+    <div class="creator-portrait" data-reveal="image">
+      <span class="creator-moon" aria-hidden="true"></span>
+      {% include shared/responsive-image.html src=site.data.site_ui.hero.character_image alt='夏鱼的虚拟形象' width='830' height='467' loading='lazy' sizes='(max-width: 720px) 88vw, 44vw' %}
+      <i class="creator-coordinate">32.0603° N / 118.7969° E</i>
+      <b class="creator-signature">XIAYU</b>
+    </div>
+    <div class="creator-copy">
+      <p class="scene-mini-index">05 / {{ site.data.site_ui.about.eyebrow }}</p>
+      <h2 data-reveal="mask">{{ site.data.site_ui.about.title }}</h2>
+      {% for paragraph in site.data.site_ui.about.paragraphs %}<p data-reveal="line">{{ paragraph }}</p>{% endfor %}
+      <div class="creator-skills" data-reveal="line">{% for skill in site.data.site_ui.about.skills %}<span>{{ skill }}</span>{% endfor %}</div>
+      <div class="creator-links" data-reveal="line"><a href="{{ '/about/' | relative_url }}">阅读关于我的故事 <b>↗</b></a>{% for item in site.data.site_ui.social %}<a href="{{ item.url | relative_url }}">{{ item.mark }}</a>{% endfor %}</div>
+    </div>
+  </div>
+</section>

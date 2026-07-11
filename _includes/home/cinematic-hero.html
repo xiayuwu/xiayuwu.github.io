@@ -1,0 +1,25 @@
+<section class="cinematic-hero" id="home" data-cinematic-hero data-scene data-scene-tone="0.14" data-scene-density="1" data-scene-label="ARRIVAL">
+  <div class="hero-ghost-word" data-hero-back-title data-parallax-depth=".35" aria-hidden="true">{{ site.data.site_ui.hero.ghost_word }}</div>
+  <div class="hero-orbit-system" data-hero-orbit data-parallax-depth=".7" aria-hidden="true">
+    <span class="hero-moon"></span><i></i><i></i><i></i><b>XIAYU / 00</b>
+  </div>
+  <div class="hero-visual" data-hero-visual data-parallax-depth="1.15">
+    <div class="hero-image-haze" aria-hidden="true"></div>
+    {% include shared/responsive-image.html src=site.data.site_ui.hero.character_image alt=site.data.site_ui.hero.character_alt width='830' height='467' loading='eager' fetchpriority='high' sizes='(max-width: 720px) 92vw, 58vw' class='hero-picture' %}
+    <span class="hero-edge-label"><i></i>{{ site.data.site_ui.site.status }}</span>
+  </div>
+  <div class="hero-copy">
+    <p class="hero-eyebrow" data-route-reveal><i></i>{{ site.data.site_ui.hero.eyebrow }}</p>
+    <h1 data-hero-title data-transition-title data-route-reveal aria-label="{{ site.data.site_ui.hero.title }}">
+      {% for line in site.data.site_ui.hero.title_lines %}<span data-title-line>{{ line }}</span>{% endfor %}
+    </h1>
+    <p class="hero-subtitle" data-route-reveal>{{ site.data.site_ui.hero.subtitle }}</p>
+    <div class="hero-actions" data-route-reveal>
+      <a class="cinematic-button button-primary" href="{{ site.data.site_ui.hero.primary_url }}" data-magnetic><span>{{ site.data.site_ui.hero.primary_label }}</span>{% include shared/icon.html name='arrow' %}</a>
+      <button class="cinematic-button button-quiet" type="button" data-random-post data-magnetic><span>{{ site.data.site_ui.hero.secondary_label }}</span><b>✦</b></button>
+    </div>
+    <small class="hero-note" data-route-reveal>{{ site.data.site_ui.hero.note }} · {{ site.data.site_ui.site.built_with }}</small>
+  </div>
+  <div class="hero-foreground" aria-hidden="true"><i></i><i></i><i></i><span>✦</span></div>
+  <a class="hero-scroll" href="#featured-story" aria-label="继续向下探索"><span>SCROLL TO ENTER</span><i></i></a>
+</section>
