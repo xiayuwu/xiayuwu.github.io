@@ -1,0 +1,17 @@
+<aside class="music-dock is-collapsed" data-music-player data-default-volume="{{ site.data.site_ui.music.default_volume }}" aria-label="背景音乐播放器">
+  <script type="application/json" data-music-playlist>{{ site.data.site_ui.music.tracks | jsonify }}</script>
+  <button class="music-orb" type="button" data-music-toggle aria-label="播放背景音乐" aria-pressed="false"><img data-music-cover src="{{ site.data.site_ui.music.cover | relative_url }}" alt="" loading="lazy"><span>{% include shared/icon.html name='play' %}</span><i></i></button>
+  <div class="music-panel">
+    <header><div><small data-music-state>音乐已暂停</small><strong data-music-title>{{ site.data.site_ui.music.title }}</strong><span data-music-artist>{{ site.data.site_ui.music.artist }}</span></div><button type="button" data-music-expand aria-label="展开音乐播放器" aria-expanded="false">{% include shared/icon.html name='expand' %}</button></header>
+    <div class="music-seek" data-music-seek role="slider" tabindex="0" aria-label="音乐播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-music-progress></i></div>
+    <div class="music-controls">
+      <time data-music-current>00:00</time>
+      <button type="button" data-music-previous aria-label="上一首">{% include shared/icon.html name='previous' %}</button>
+      <button type="button" data-music-toggle aria-label="播放背景音乐">{% include shared/icon.html name='play' %}</button>
+      <button type="button" data-music-next aria-label="下一首">{% include shared/icon.html name='next' %}</button>
+      <button type="button" data-music-mute aria-label="静音">{% include shared/icon.html name='volume' %}</button>
+      <input type="range" data-music-volume min="0" max="100" value="56" aria-label="音乐音量">
+      <time data-music-duration>03:05</time>
+    </div>
+  </div>
+</aside>

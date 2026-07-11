@@ -1,0 +1,12 @@
+<dialog class="search-palette" data-search-palette data-index-url="{{ '/search.json' | relative_url }}" aria-labelledby="palette-title">
+  <div class="palette-shell">
+    <header>
+      <div><span>COMMAND PALETTE</span><h2 id="palette-title">搜索这片私人宇宙</h2></div>
+      <button type="button" data-search-close aria-label="关闭搜索">{% include shared/icon.html name='close' %}</button>
+    </header>
+    <label class="palette-input"><span aria-hidden="true">⌕</span><input type="search" data-search-input placeholder="输入标题、正文、标签或分类…" autocomplete="off" aria-controls="palette-results"><kbd>ESC</kbd></label>
+    <p class="palette-summary" data-search-summary aria-live="polite">输入关键词，寻找一段星海记忆</p>
+    <div class="palette-results" id="palette-results" data-search-results role="listbox" aria-label="搜索结果"></div>
+    <footer><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></footer>
+  </div>
+</dialog>

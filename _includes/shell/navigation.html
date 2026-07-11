@@ -1,0 +1,30 @@
+<header class="cinematic-nav" data-site-nav>
+  <div class="nav-frame">
+    <a class="nav-brand" href="{{ '/' | relative_url }}" data-nav-link aria-label="返回夏鱼屋首页">
+      <span class="brand-sigil" aria-hidden="true"><i></i><b></b></span>
+      <span class="brand-copy"><strong>{{ site.data.site_ui.site.name }}</strong><small>{{ site.data.site_ui.site.english_name }}</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      {% for item in site.data.site_ui.navigation %}
+        <a href="{{ item.url | relative_url }}" data-nav-link data-nav-page="{{ item.page }}"><span>{{ item.label }}</span><small>{{ item.english }}</small><i></i></a>
+      {% endfor %}
+    </nav>
+    <div class="nav-actions">
+      <button class="nav-icon" type="button" data-search-open aria-label="打开全站搜索">{% include shared/icon.html name='search' %}<kbd>⌘K</kbd></button>
+      <button class="nav-icon" type="button" data-theme-toggle aria-label="切换主题" aria-pressed="false">{% include shared/icon.html name='moon' %}</button>
+      <button class="nav-icon" type="button" data-music-quick aria-label="播放背景音乐" aria-pressed="false">{% include shared/icon.html name='music' %}</button>
+      <button class="nav-icon" type="button" data-preferences-open aria-label="打开显示与动效设置">{% include shared/icon.html name='settings' %}</button>
+      <button class="nav-icon nav-menu-toggle" type="button" data-menu-toggle aria-label="打开星空菜单" aria-expanded="false">{% include shared/icon.html name='menu' %}</button>
+    </div>
+  </div>
+  <nav class="mobile-star-menu" data-mobile-menu aria-label="移动端导航" aria-hidden="true">
+    <div class="mobile-menu-orbit" aria-hidden="true"><i></i><b></b></div>
+    <p><span>XIAYU</span> / NAVIGATION</p>
+    <div>
+      {% for item in site.data.site_ui.navigation %}
+        <a href="{{ item.url | relative_url }}" data-nav-link style="--menu-index:{{ forloop.index }}"><small>0{{ forloop.index }}</small><span>{{ item.label }}</span><b>{{ item.english }}</b></a>
+      {% endfor %}
+    </div>
+    <footer><span>{{ site.data.site_ui.site.signature }}</span><i>✦</i></footer>
+  </nav>
+</header>

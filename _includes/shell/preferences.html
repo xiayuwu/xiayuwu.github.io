@@ -1,0 +1,13 @@
+<dialog class="preference-panel" data-preferences aria-labelledby="preferences-title">
+  <div class="preference-shell">
+    <header><div><small>DISPLAY & MOTION</small><h2 id="preferences-title">调整你的观测方式</h2></div><button type="button" data-preferences-close aria-label="关闭设置">{% include shared/icon.html name='close' %}</button></header>
+    <section><h3>主题</h3><div class="theme-choices"><button type="button" data-theme-choice="dark"><i></i><span>深空夜色</span></button><button type="button" data-theme-choice="light"><i></i><span>晨曦浅色</span></button></div></section>
+    <section><h3>动效强度</h3><div class="motion-choices">
+      <button type="button" data-motion-level="full" aria-pressed="false"><strong>完整</strong><span>视差、尾迹与共享转场</span></button>
+      <button type="button" data-motion-level="standard" aria-pressed="false"><strong>标准</strong><span>平衡视觉与性能</span></button>
+      <button type="button" data-motion-level="minimal" aria-pressed="false"><strong>精简</strong><span>低频星空与基础揭示</span></button>
+      <button type="button" data-motion-level="off" aria-pressed="false"><strong>关闭</strong><span>保留功能，停止持续动画</span></button>
+    </div></section>
+    <p>系统开启“减少动态效果”或省流量模式时，会自动采用更安静的显示方式。</p>
+  </div>
+</dialog>

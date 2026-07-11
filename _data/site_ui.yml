@@ -1,66 +1,149 @@
 site:
   name: 夏鱼屋
-  english_name: XIAYU HOUSE
-  signature: 漂浮在星海之中的个人空间
+  english_name: XIAYU ARCHIVE
+  author: 夏鱼
+  signature: 漂浮于蓝粉星海中的私人二次元记忆空间
   founded: 2024-03-26
-  status: 正在星海里缓慢生活
   description: 技术、幻想、生活，以及散落在宇宙中的一点点心情。
+  status: 正在星海里缓慢生活
+  status_detail: 在新的生活章节里，继续记录、感受与学习。
+  built_with: 本站由夏鱼与 Codex 一起设计和搭建
+
+navigation:
+  - label: 首页
+    english: Home
+    url: /
+    page: home
+  - label: 文章
+    english: Stories
+    url: /archive/
+    page: archive
+  - label: 星系
+    english: Universe
+    url: /#categories
+    page: categories
+  - label: 相册
+    english: Memories
+    url: /#memories
+    page: memories
+  - label: 关于
+    english: About
+    url: /about/
+    page: about
+  - label: 留言
+    english: Signal
+    url: /#guestbook
+    page: guestbook
 
 hero:
-  eyebrow: XIAYU'S PRIVATE UNIVERSE
+  eyebrow: XIAYU / PRIVATE UNIVERSE
   title: 欢迎来到属于夏鱼的星空。
   title_lines:
-    - 欢迎来到属于
-    - 夏鱼的星空。
+    - 欢迎来到
+    - 属于夏鱼的星空
+  ghost_word: STARDUST
   subtitle: 技术、幻想、生活，以及散落在宇宙中的一点点心情。
-  primary_label: 开始阅读
-  secondary_label: 探索星海
+  note: 一间随时间缓慢生长的数字小屋
+  primary_label: 进入故事
+  primary_url: "#featured-story"
+  secondary_label: 随机漫游
   character_image: /assets/images/custom/xiayu-hero.png
+  character_alt: 夏鱼在蓝色流星夜空下的虚拟形象
 
-theme:
-  dark:
-    background: "#050816"
-    surface: "#101C46"
-    blue: "#58D9FF"
-    pink: "#FF91E8"
-    purple: "#9B6DFF"
-  light:
-    background: "#EAF5FF"
-    surface: "#F7F9FF"
-    blue: "#4B8BFF"
-    pink: "#E86BBE"
-    purple: "#8467D7"
+featured:
+  eyebrow: FEATURED STORY
+  title: 最近发出的信号
+  description: 从一张照片、一段心情或某个深夜开始，进入最近留下的故事。
 
-animation:
-  desktop_stars: 110
-  medium_stars: 70
-  mobile_stars: 38
-  max_meteors: 2
-  parallax: 18
-  trail_length: 28
-  trail_lifetime: 620
+constellation:
+  eyebrow: ARTICLE CONSTELLATION
+  title: 文字在这里连成星座
+  description: 每一个节点都是一个真实的日期；靠近它，便能听见当时的声音。
 
 categories:
   - name: 随笔日常
     slug: notes
     icon: "✦"
+    code: ORBIT-01
     description: 日常、情绪与偶然闪过的念头
     color: blue
   - name: 回忆录
     slug: memoir
     icon: "☾"
-    description: 一扇暂时合上的门，收藏私密片段
-    color: pink
+    code: ORBIT-02
+    description: 一扇暂时合上的门，收藏更私密的片段
+    color: rose
   - name: 二次元
     slug: anime
     icon: "◇"
-    description: 动画、游戏与幻想世界的回声
-    color: purple
+    code: ORBIT-03
+    description: 动画、游戏与幻想世界留下的回声
+    color: violet
   - name: 图像记忆
     slug: gallery
     icon: "◎"
+    code: ORBIT-04
     description: 相片与虚拟世界留下的光
     color: cyan
+
+gallery:
+  - src: /assets/images/imported/170-edf244a446f0ed5d880fed218e956900.png
+    title: 星海来信
+    caption: 蓝色夜晚与未说出口的话
+    shape: wide
+  - src: /assets/images/imported/184-img_0849.png
+    title: 春日幻想
+    caption: 一帧被阳光保存的记忆
+    shape: portrait
+  - src: /assets/images/imported/189-vrchat_2026-05-17_23-21-03.526_7680x4320.png
+    title: 银河之森
+    caption: 在虚拟世界寻找真实的风
+    shape: landscape
+  - src: /assets/images/imported/167-vrchat_2026-04-06_01-52-09.408_7680x4320.png
+    title: 虚拟远方
+    caption: 比现实更远一点的地方
+    shape: wide
+  - src: /assets/images/imported/160-vrchat_2026-03-19_23-21-23.500_4320x7680.jpg
+    title: 夜航片段
+    caption: 城市入睡以后继续飞行
+    shape: portrait
+  - src: /assets/images/imported/198-img_1239.jpg
+    title: 盛夏终章
+    caption: 从夏天开始，也从夏天继续
+    shape: landscape
+
+about:
+  eyebrow: ABOUT THE CREATOR
+  title: 在安静的宇宙里，认真留下自己的声音。
+  paragraphs:
+    - 我是夏鱼。喜欢夜色、文字、照片、VRChat 和有余温的表达。
+    - 这里不是追赶更新频率的信息站，更像一间会被生活与记忆慢慢填满的小屋。
+  skills:
+    - 文字记录
+    - 摄影
+    - VRChat
+    - 二次元
+    - 前端探索
+    - 深夜思考
+
+status:
+  eyebrow: CURRENT SIGNAL
+  title: 今日状态
+  mood: 温柔地向前走
+  activity: 正在适应新的生活，也在继续搭建这片星海。
+  location: 南京 · 地球轨道
+
+guestbook:
+  eyebrow: GUESTBOOK SIGNAL
+  title: 向星空发送一封信
+  description: 信件只保存在当前浏览器里，不会上传到服务器；它是一颗只属于你的本地星星。
+
+final_scene:
+  eyebrow: END OF THIS ORBIT
+  title: 星海没有终点，下一段故事仍在靠近。
+  quote: 愿我们在各自的航线上，仍然保留感受微光的能力。
+  primary_label: 随机进入一篇文章
+  secondary_label: 回到顶部
 
 skills:
   - 文字记录
@@ -78,23 +161,51 @@ social:
     url: /feed.xml
     mark: RSS
 
-gallery:
-  - src: /assets/images/imported/170-edf244a446f0ed5d880fed218e956900.png
-    title: 星海来信
-  - src: /assets/images/imported/184-img_0849.png
-    title: 春日幻想
-  - src: /assets/images/imported/189-vrchat_2026-05-17_23-21-03.526_7680x4320.png
-    title: 银河之森
-  - src: /assets/images/imported/167-vrchat_2026-04-06_01-52-09.408_7680x4320.png
-    title: 虚拟远方
-  - src: /assets/images/imported/160-vrchat_2026-03-19_23-21-23.500_4320x7680.jpg
-    title: 夜航片段
-  - src: /assets/images/imported/198-img_1239.jpg
-    title: 城市微光
-
 music:
   title: Kodama Night Town
   artist: Alejandro Magaña
   src: /assets/audio/kodama-night-town.mp3
   cover: /assets/images/custom/xiayu-hero.png
   duration: 185
+  default_volume: 0.56
+  tracks:
+    - title: Kodama Night Town
+      artist: Alejandro Magaña
+      src: /assets/audio/kodama-night-town.mp3
+      cover: /assets/images/custom/xiayu-hero.png
+      duration: 185
+
+theme:
+  default: dark
+  dark:
+    background: "#050817"
+    surface: "#101A42"
+    blue: "#77E5FF"
+    pink: "#FF86C8"
+    purple: "#9B7CFF"
+  light:
+    background: "#EAF5FF"
+    surface: "#F7FAFF"
+    blue: "#287EC4"
+    pink: "#D95FA6"
+    purple: "#7B62C8"
+
+motion:
+  default: standard
+  desktop_stars: 128
+  standard_stars: 88
+  compact_stars: 42
+  max_meteors: 2
+  trail_length: 20
+  trail_lifetime: 520
+  dpr_cap: 1.5
+
+# Compatibility values used until the cinematic shell is switched on.
+animation:
+  desktop_stars: 128
+  medium_stars: 88
+  mobile_stars: 42
+  max_meteors: 2
+  parallax: 16
+  trail_length: 20
+  trail_lifetime: 520

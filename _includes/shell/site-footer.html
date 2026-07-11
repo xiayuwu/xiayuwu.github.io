@@ -1,0 +1,9 @@
+<footer class="cinematic-footer">
+  <div class="footer-horizon" aria-hidden="true"><i></i></div>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="brand-sigil" aria-hidden="true"><i></i><b></b></span><div><strong>{{ site.data.site_ui.site.name }}</strong><p>{{ site.data.site_ui.site.signature }}</p></div></div>
+    <nav aria-label="页脚导航">{% for item in site.data.site_ui.navigation limit:5 %}<a href="{{ item.url | relative_url }}">{{ item.label }}</a>{% endfor %}</nav>
+    <div class="footer-social">{% for item in site.data.site_ui.social %}<a href="{{ item.url | relative_url }}"{% if item.url contains 'http' %} target="_blank" rel="noopener"{% endif %}><b>{{ item.mark }}</b><span>{{ item.name }}</span></a>{% endfor %}</div>
+    <p class="footer-meta">© {{ 'now' | date: '%Y' }} 夏鱼 · {{ site.data.site_ui.site.built_with }}</p>
+  </div>
+</footer>
