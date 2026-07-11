@@ -12,18 +12,24 @@
 
 ## 页面与组件
 
-首页依次包含 Hero、精选文章、最新轨迹、分类宇宙、关于夏鱼、星光相册、数据统计和星空留言。文章页包含头图、阅读进度、可选目录、正文、上一篇/下一篇与相关文章。
+首页依次展开为抵达、主故事、文章星座、分类轨道、记忆胶片、创作者、当前信号、本地留言和终章九幕场景。文章页包含电影头图、阅读进度、桌面/移动目录、字号与收藏工具、正文、上一篇/下一篇和相关文章。
 
 可复用页面组件位于 `_includes/`，主要布局位于 `_layouts/`：
 
 ```text
 _data/site_ui.yml          网站文字、主题、分类、相册、音乐和动画参数
-_includes/                 导航、Hero、文章、相册、播放器等组件
+_includes/shell/           持久导航、搜索、音乐、光箱、设置和转场外壳
+_includes/home/            首页九幕场景
+_includes/post/            文章头图、目录、阅读工具、关联文章
 _layouts/default.html      全站外壳
 _layouts/post.html         文章详情布局
 _posts/                    所有博客文章
-assets/css/style.css       全站视觉、主题和响应式样式
-assets/js/main.js          动画、搜索、播放器与交互
+assets/css/style.css       全站设计变量与基础排版
+assets/css/cinematic/      场景、组件、内页、动效和响应式样式
+assets/js/core/            生命周期、路由、性能策略和应用入口
+assets/js/effects/         Canvas 星空、鼠标、共享元素转场
+assets/js/components/      搜索、音乐、主题、光箱与文章阅读器
+assets/js/pages/           各页面独立交互
 assets/images/             角色图、文章图和相册图片
 search.json                构建时生成的文章搜索索引
 ```
@@ -98,7 +104,7 @@ image: "/assets/images/your-cover.jpg"
 
 ### 修改动画强度
 
-星星数量位于 `_data/site_ui.yml` 的 `animation`；详细动画与性能分级位于 `assets/js/main.js` 的 `Universe.config()`。建议保持移动端粒子数低于桌面端，不要取消 `prefers-reduced-motion` 和省流量降级。
+星星、流星和尾迹参数位于 `_data/site_ui.yml` 的 `motion`；详细性能分级位于 `assets/js/core/performance.js`，Canvas 参数位于 `assets/js/effects/starfield.js`。建议保持移动端粒子数低于桌面端，不要取消 `prefers-reduced-motion` 和省流量降级。
 
 ### 替换角色图片
 
@@ -117,7 +123,7 @@ image: "/assets/images/your-cover.jpg"
 重要改版前会创建 `backup/` 开头的 Git 分支。需要回滚时，可从对应分支恢复或重新部署。当前沉浸式改版前的备份为：
 
 ```text
-backup/pre-interactive-continuity-fix-53a0bcf
+backup/before-cinematic-rebuild
 ```
 
 ## WordPress 迁移
